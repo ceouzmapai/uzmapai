@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block content %}
+<!-- Category Header -->
+<div class="mb-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+            <h1 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">{{ category.get_name }}</h1>
+            <p class="text-gray-600">{% trans "Filter by region or district to narrow down results." %}</p>
+        </div>
+        <a 
+            href="{% url 'core:home' %}" 
+            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+        >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            {% trans "Back to home" %}
+        </a>
+    </div>
+
+    <!-- Filters (Mobile: Collapsible, Desktop: Always visible) -->
+    <div class="lg:hidden mb-4">
+        <button 
+            type="button" 
+            onclick="document.getElementById('mobileFilters').classList.toggle('hidden')"
+            class="w-full px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+        >
+            {% trans "Filter" %}
+        </button>
+    </div>
+    <div id="mobileFilters" class="lg:block hidden lg:!block bg-white rounded-xl border border-gray-200 p-4 mb-6">
+        <form method="get" id="categoryFilter" data-district-url="{% url 'places:districts' %}" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+                <label for="filterRegion" class="block text-sm font-medium text-gray-700 mb-1">
+                    {% trans "Region" %}
+                </label>
+                {{ filter_form.region }}
+            </div>
+            <div>
+                <label for="filterDistrict" class="block text-sm font-medium text-gray-700 mb-1">
+                    {% trans "District" %}
+                </label>
+                {{ filter_form.district }}
+            </div>
+            <div class="flex items-end">
+                <button 
+                    type="submit" 
+                    class="w-full px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
+                >
+                    {% trans "Apply" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Places Grid -->
+{% if page_obj %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        {% for place in page_obj %}
+            <div 
+                data-place-modal="{{ place.pk }}"
+                class="group cursor-pointer bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-200 overflow-hidden"
+            >
+                <div class="relative h-48 overflow-hidden">
+                    {% if place.main_image %}
+                        <img 
+                            src="{{ place.main_image.url }}" 
+                            alt="{{ place.get_name }}" 
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        >
+                    {% else %}
+                        <img 
+                            src="{% static 'images/placeholder.webp' %}" 
+                            alt="{{ place.get_name }}" 
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        >
+                    {% endif %}
+                    <div class="absolute top-3 right-3">
+                        <button 
+                            onclick="event.stopPropagation(); toggleFavorite({{ place.pk }});"
+                            data-place-id="{{ place.pk }}"
+                            class="favorite-btn p-2 bg-white/90 rounded-full shadow-lg hover:bg-white transition-colors backdrop-blur-sm"
+                            aria-label="Add to favorites"
+                        >
+                            <svg 
+                                class="w-5 h-5 fill-none text-gray-700" 
+                                stroke="currentColor" 
+                                viewBox="0 0 24 24"
+                            >
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
+                        {{ place.get_name }}
+                    </h3>
+                    <p class="text-sm text-gray-500 mb-2">
+                        {{ place.region.name }} · {{ place.district.name }}
+                    </p>
+                    <p class="text-sm text-gray-600 line-clamp-2 mb-3">
+                        {{ place.get_address }}
+                    </p>
+                    <div class="flex items-center gap-2 text-sm text-blue-600 font-medium">
+                        {% trans "View details" %}
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+        <nav class="flex items-center justify-center gap-2">
+            {% if page_obj.has_previous %}
+                <a 
+                    href="?page={{ page_obj.previous_page_number }}{% if request.GET.region %}&region={{ request.GET.region }}{% endif %}{% if request.GET.district %}&district={{ request.GET.district }}{% endif %}"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                    {% trans "Previous" %}
+                </a>
+            {% endif %}
+            <span class="px-4 py-2 text-sm text-gray-600">
+                {% trans "Page" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+            </span>
+            {% if page_obj.has_next %}
+                <a 
+                    href="?page={{ page_obj.next_page_number }}{% if request.GET.region %}&region={{ request.GET.region }}{% endif %}{% if request.GET.district %}&district={{ request.GET.district }}{% endif %}"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                    {% trans "Next" %}
+                </a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="text-center py-12 bg-white rounded-xl border border-gray-200">
+        <p class="text-gray-500">{% trans "No places for this selection yet." %}</p>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof updateFavoriteButtons === 'function') {
+            updateFavoriteButtons();
+        }
+    });
+</script>
+{% endblock %}

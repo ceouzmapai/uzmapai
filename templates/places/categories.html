@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-8">
+    <h1 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">{% trans "Services & Categories" %}</h1>
+    <p class="text-gray-600">{% trans "Discover Uzbekistan by themes and interests" %}</p>
+</div>
+
+<!-- Categories Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for category in categories %}
+        <a 
+            href="{% url 'places:category' category.slug %}" 
+            class="group relative overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-200"
+        >
+                <div class="relative h-48 overflow-hidden">
+                    {% if category.image %}
+                        <img 
+                            src="{{ category.image.url }}"
+                            alt="{{ category.get_name }}"
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        >
+                    {% else %}
+                        <img 
+                            src="{% static 'images/featured/'|add:category.slug|add:'.webp' %}"
+                            alt="{{ category.get_name }}"
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            onerror="this.src='{% static 'images/placeholder.webp' %}'"
+                        >
+                    {% endif %}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-2">
+                    {% if category.icon %}
+                        <div class="p-2 bg-blue-50 rounded-lg">
+                            <i class="{{ category.icon }} text-blue-600 text-xl"></i>
+                        </div>
+                    {% endif %}
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                        {{ category.get_name }}
+                    </h3>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-500">
+                        {% with category.places.count as count %}
+                            {{ count }} {% trans "place" %}{{ count|pluralize }}
+                        {% endwith %}
+                    </span>
+                    <svg class="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+            </div>
+        </a>
+    {% empty %}
+        <div class="col-span-full text-center py-12 bg-white rounded-xl border border-gray-200">
+            <p class="text-gray-500">{% trans "No categories configured yet." %}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

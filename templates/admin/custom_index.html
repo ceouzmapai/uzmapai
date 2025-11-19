@@ -1,0 +1,129 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <style>
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .dashboard-card {
+            padding: 1rem;
+            border-radius: 12px;
+            background: var(--body-bg);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+        }
+        .dashboard-card span {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        .dashboard-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .dashboard-panel {
+            padding: 1rem;
+            border-radius: 12px;
+            background: var(--body-bg);
+            box-shadow: 0 8px 28px rgba(15, 23, 42, .07);
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <h1 class="mb-4">{% trans "Tourist Uz analytics" %}</h1>
+    <div class="dashboard-cards">
+        <div class="dashboard-card">
+            <p class="text-muted">{% trans "Places" %}</p>
+            <span>{{ total_places }}</span>
+        </div>
+        <div class="dashboard-card">
+            <p class="text-muted">{% trans "Regions" %}</p>
+            <span>{{ total_regions }}</span>
+        </div>
+        <div class="dashboard-card">
+            <p class="text-muted">{% trans "Districts" %}</p>
+            <span>{{ total_districts }}</span>
+        </div>
+        <div class="dashboard-card">
+            <p class="text-muted">{% trans "Categories" %}</p>
+            <span>{{ total_categories }}</span>
+        </div>
+        <div class="dashboard-card">
+            <p class="text-muted">{% trans "Today's visits" %}</p>
+            <span>{{ today_visits }}</span>
+        </div>
+    </div>
+
+    <div class="dashboard-columns">
+        <div class="dashboard-panel">
+            <canvas id="visitsChart" width="400" height="260"></canvas>
+        </div>
+        <div class="dashboard-panel">
+            <h3>{% trans "Latest places" %}</h3>
+            <ul>
+                {% for place in latest_places %}
+                    <li>{{ place.name_uz|default:place.name }} · {{ place.region.name }}</li>
+                {% empty %}
+                    <li>{% trans "No places yet." %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="dashboard-panel">
+            <h3>{% trans "Most viewed" %}</h3>
+            <ul>
+                {% for place in most_viewed %}
+                    <li>{{ place.name_uz|default:place.name }} — {{ place.views_count }} {% trans "views" %}</li>
+                {% empty %}
+                    <li>{% trans "No data yet." %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="dashboard-panel">
+            <h3>{% trans "Popular route searches" %}</h3>
+            <ul>
+                {% for route in popular_routes %}
+                    <li>{{ route.from_city }} → {{ route.to_city }} ({{ route.search_count }})</li>
+                {% empty %}
+                    <li>{% trans "No searches yet." %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const ctx = document.getElementById("visitsChart");
+            if (!ctx) return;
+            const chartData = {{ visit_chart|safe }};
+            new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: chartData.labels,
+                    datasets: [{
+                        label: "{{ _('Visits last 7 days') }}",
+                        data: chartData.data,
+                        borderColor: "#0d6efd",
+                        fill: false,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false }},
+                    scales: { y: { beginAtZero: true }}
+                }
+            });
+        });
+    </script>
+{% endblock %}
+

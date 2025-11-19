@@ -1,0 +1,168 @@
+[
+  {
+    "model": "places.region",
+    "pk": 1,
+    "fields": {
+      "name": "Tashkent",
+      "slug": "tashkent"
+    }
+  },
+  {
+    "model": "places.region",
+    "pk": 2,
+    "fields": {
+      "name": "Samarkand",
+      "slug": "samarkand"
+    }
+  },
+  {
+    "model": "places.region",
+    "pk": 3,
+    "fields": {
+      "name": "Bukhara",
+      "slug": "bukhara"
+    }
+  },
+  {
+    "model": "places.district",
+    "pk": 1,
+    "fields": {
+      "region": 1,
+      "name": "Mirabad",
+      "slug": "mirabad"
+    }
+  },
+  {
+    "model": "places.district",
+    "pk": 2,
+    "fields": {
+      "region": 1,
+      "name": "Chilonzor",
+      "slug": "chilonzor"
+    }
+  },
+  {
+    "model": "places.district",
+    "pk": 3,
+    "fields": {
+      "region": 2,
+      "name": "Samarkand shahar",
+      "slug": "samarkand-shahar"
+    }
+  },
+  {
+    "model": "places.category",
+    "pk": 1,
+    "fields": {
+      "name": "Restaurants",
+      "slug": "restaurants",
+      "icon": "bi-egg-fried"
+    }
+  },
+  {
+    "model": "places.category",
+    "pk": 2,
+    "fields": {
+      "name": "Historical places",
+      "slug": "historical-places",
+      "icon": "bi-building"
+    }
+  },
+  {
+    "model": "places.category",
+    "pk": 3,
+    "fields": {
+      "name": "Nature",
+      "slug": "nature",
+      "icon": "bi-flower3"
+    }
+  },
+  {
+    "model": "places.category",
+    "pk": 4,
+    "fields": {
+      "name": "Parks",
+      "slug": "parks",
+      "icon": "bi-tree"
+    }
+  },
+  {
+    "model": "places.category",
+    "pk": 5,
+    "fields": {
+      "name": "Essential services",
+      "slug": "essential-services",
+      "icon": "bi-hospital"
+    }
+  },
+  {
+    "model": "places.place",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "region": 1,
+      "district": 1,
+      "name": "Besh Qozon Plov Center",
+      "description": "Authentic plov experience with open kitchen and guided tastings.",
+      "address": "Osiyo street 1, Tashkent",
+      "phone": "+998901234567",
+      "work_hours": "09:00 - 22:00",
+      "google_maps_link": "https://maps.google.com/?q=Besh+Qozon",
+      "yandex_maps_link": "https://yandex.uz/maps/?text=Besh+Qozon",
+      "main_image": "",
+      "gallery_images": [
+        "/static/images/featured/restaurants.webp"
+      ],
+      "views_count": 12,
+      "created_at": "2024-01-05T10:00:00Z",
+      "updated_at": "2024-01-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "places.place",
+    "pk": 2,
+    "fields": {
+      "category": 2,
+      "region": 2,
+      "district": 3,
+      "name": "Registan Ensemble",
+      "description": "Iconic madrasahs with light shows and guided tours.",
+      "address": "Registan square, Samarkand",
+      "phone": "+998662005566",
+      "work_hours": "08:00 - 21:00",
+      "google_maps_link": "https://maps.google.com/?q=Registan",
+      "yandex_maps_link": "https://yandex.uz/maps/?text=Registan",
+      "main_image": "",
+      "gallery_images": [
+        "/static/images/featured/historical-places.webp"
+      ],
+      "views_count": 25,
+      "created_at": "2024-01-10T10:00:00Z",
+      "updated_at": "2024-01-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "places.place",
+    "pk": 3,
+    "fields": {
+      "category": 3,
+      "region": 1,
+      "district": 2,
+      "name": "Charvak Nature Escape",
+      "description": "Mountain retreat with lake views and hiking routes.",
+      "address": "Chimgan road, Bostanliq district",
+      "phone": "+998909876543",
+      "work_hours": "Always open",
+      "google_maps_link": "https://maps.google.com/?q=Charvak",
+      "yandex_maps_link": "https://yandex.uz/maps/?text=Charvak",
+      "main_image": "",
+      "gallery_images": [
+        "/static/images/featured/nature.webp"
+      ],
+      "views_count": 7,
+      "created_at": "2024-01-12T10:00:00Z",
+      "updated_at": "2024-01-12T10:00:00Z"
+    }
+  }
+]
+

@@ -1,0 +1,284 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Tourist Uz\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-19 00:00+0000\n"
+"PO-Revision-Date: 2025-11-19 00:00+0000\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Routes"
+msgstr "Маршруты"
+
+msgid "AI Roadmap"
+msgstr "AI-дорожная карта"
+
+msgid "Popular categories"
+msgstr "Популярные категории"
+
+msgid "No categories yet"
+msgstr "Категории пока не добавлены"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Plan your trip in Uzbekistan"
+msgstr "Спланируйте поездку по Узбекистану"
+
+msgid "Tourist Uz analytics"
+msgstr "Аналитика Tourist Uz"
+
+msgid "Places"
+msgstr "Локации"
+
+msgid "Regions"
+msgstr "Регионы"
+
+msgid "Districts"
+msgstr "Районы"
+
+msgid "Today's visits"
+msgstr "Визиты сегодня"
+
+msgid "Latest places"
+msgstr "Последние добавления"
+
+msgid "No places yet."
+msgstr "Локации еще не добавлены."
+
+msgid "Most viewed"
+msgstr "Самые просматриваемые"
+
+msgid "views"
+msgstr "просмотров"
+
+msgid "No data yet."
+msgstr "Данных пока нет."
+
+msgid "Popular route searches"
+msgstr "Популярные запросы маршрутов"
+
+msgid "No searches yet."
+msgstr "Запросы отсутствуют."
+
+msgid "AI concierge roadmap"
+msgstr "Дорожная карта AI-консьержа"
+
+msgid ""
+"We're building a multilingual AI assistant to help travelers plan routes, "
+"book tables and discover hidden gems."
+msgstr ""
+"Мы создаем многоязычного AI-помощника, чтобы туристы могли планировать "
+"маршруты, бронировать столики и находить скрытые жемчужины."
+
+msgid "Phase 1"
+msgstr "Этап 1"
+
+msgid "Chatbot with travel FAQ in UZ/RU/EN."
+msgstr "Чат-бот с туристическим FAQ на узбекском, русском и английском."
+
+msgid "Phase 2"
+msgstr "Этап 2"
+
+msgid "Voice guide for city walks and museum tours."
+msgstr "Голосовой гид для прогулок по городу и музеям."
+
+msgid "Phase 3"
+msgstr "Этап 3"
+
+msgid "Personal trip planner with AI-driven recommendations."
+msgstr "Персональный планировщик поездок на базе AI-рекомендаций."
+
+msgid "Coming soon: beta testers will be invited via admin dashboard notifications."
+msgstr "Скоро: приглашения бета-тестерам появятся в уведомлениях админки."
+
+msgid "From city"
+msgstr "Откуда"
+
+msgid "To city"
+msgstr "Куда"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Stations & contacts"
+msgstr "Станции и контакты"
+
+msgid "Bus"
+msgstr "Автобус"
+
+msgid "Train"
+msgstr "Поезд"
+
+msgid "Local taxis"
+msgstr "Такси"
+
+msgid "Timetable (sample)"
+msgstr "Расписание (пример)"
+
+msgid "Transport"
+msgstr "Транспорт"
+
+msgid "Time"
+msgstr "Время"
+
+msgid "Notes"
+msgstr "Примечания"
+
+msgid "Choose two cities to discover how to travel between them."
+msgstr "Выберите два города, чтобы узнать, как между ними добраться."
+
+msgid "Popular searches"
+msgstr "Популярные поиски"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Вперед"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Not specified"
+msgstr "Не указано"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Work hours"
+msgstr "Режим работы"
+
+msgid "Google Maps"
+msgstr "Google Карты"
+
+msgid "Yandex Maps"
+msgstr "Яндекс Карты"
+
+msgid "Comments section will be available soon."
+msgstr "Секция комментариев появится позже."
+
+msgid "Filter by region or district to narrow down results."
+msgstr "Отфильтруйте по региону или району, чтобы уточнить результаты."
+
+msgid "Back to home"
+msgstr "Назад на главную"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Details"
+msgstr "Подробнее"
+
+msgid "No places for this selection yet."
+msgstr "Для выбранных параметров нет локаций."
+
+msgid "Page"
+msgstr "Страница"
+
+msgid "Region"
+msgstr "Регион"
+
+msgid "District"
+msgstr "Район"
+
+msgid "Filter"
+msgstr "Фильтр"
+
+msgid "Top travel themes"
+msgstr "Популярные темы путешествий"
+
+msgid "Categories will appear soon."
+msgstr "Категории появятся позже."
+
+msgid "Recommended places"
+msgstr "Рекомендуемые места"
+
+msgid "results"
+msgstr "результатов"
+
+msgid "View all"
+msgstr "Посмотреть все"
+
+msgid "View details"
+msgstr "Подробнее"
+
+msgid "No places yet. Add data from admin panel."
+msgstr "Локации отсутствуют. Добавьте через админ-панель."
+
+msgid "Uzbekistan travel guide"
+msgstr "Путеводитель по Узбекистану"
+
+msgid "Find restaurants, history, routes and essential services across Uzbekistan."
+msgstr "Найдите рестораны, исторические места, маршруты и нужные службы по всему Узбекистану."
+
+msgid "Qayerdan – Qayerga routes"
+msgstr "Маршруты «Откуда – Куда»"
+
+msgid "Intercity routes, stations and taxi contacts."
+msgstr "Междугородние маршруты, станции и контакты такси."
+
+msgid "Transport tips between Uzbek cities."
+msgstr "Подсказки по передвижению между городами Узбекистана."
+
+msgid "Visits last 7 days"
+msgstr "Визиты за 7 дней"
+
+msgid "AI roadmap (coming soon)"
+msgstr "AI-дорожная карта (скоро)"
+
+msgid "Tourism Assistant"
+msgstr "Туристический помощник"
+
+msgid "Ask me anything about tourism in Uzbekistan"
+msgstr "Спросите меня о туризме в Узбекистане"
+
+msgid "Hello! I'm your tourism assistant. Ask me about places to visit, travel tips, culture, food, or anything about Uzbekistan!"
+msgstr "Привет! Я ваш туристический помощник. Спросите меня о местах для посещения, советах по путешествиям, культуре, еде или о чем-либо об Узбекистане!"
+
+msgid "Ask a question about Uzbekistan tourism..."
+msgstr "Задайте вопрос о туризме в Узбекистане..."
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Explore by Category"
+msgstr "Исследовать по категориям"
+
+msgid "Discover amazing places, routes, and services across Uzbekistan"
+msgstr "Откройте для себя удивительные места, маршруты и услуги по всему Узбекистану"
+
+msgid "Services & Categories"
+msgstr "Услуги и категории"
+
+msgid "Discover Uzbekistan by themes and interests"
+msgstr "Откройте для себя Узбекистан по темам и интересам"
+
+msgid "All regions"
+msgstr "Все регионы"
+
+msgid "All districts"
+msgstr "Все районы"
+
+msgid "Apply Filters"
+msgstr "Применить фильтры"
+
+msgid "Services"
+msgstr "Услуги"
+
+msgid "place"
+msgstr "место"
+

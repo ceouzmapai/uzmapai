@@ -1,0 +1,27 @@
+# Django-specific files
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+
+# Virtual Environment
+.env
+venv/
+env/
+
+# Editor-specific files (e.g., PyCharm, VS Code)
+.idea/
+.vscode/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Other common files to ignore
+.coverage
+.tox/
+.eggs/
+build/
+dist/
+*.egg-info/

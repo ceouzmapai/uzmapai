@@ -1,0 +1,286 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Tourist Uz\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-19 00:00+0000\n"
+"PO-Revision-Date: 2025-11-19 00:00+0000\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Menu"
+msgstr "Menyu"
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Categories"
+msgstr "Kategoriyalar"
+
+msgid "Routes"
+msgstr "Marshrutlar"
+
+msgid "AI Roadmap"
+msgstr "AI reja"
+
+msgid "Popular categories"
+msgstr "Ommabop kategoriyalar"
+
+msgid "No categories yet"
+msgstr "Kategoriyalar hali qo'shilmagan"
+
+msgid "Language"
+msgstr "Til"
+
+msgid "Plan your trip in Uzbekistan"
+msgstr "O'zbekistonda sayohatingizni rejalang"
+
+msgid "Tourist Uz analytics"
+msgstr "Tourist Uz analitikasi"
+
+msgid "Places"
+msgstr "Joylar"
+
+msgid "Regions"
+msgstr "Hududlar"
+
+msgid "Districts"
+msgstr "Tumanlar"
+
+msgid "Today's visits"
+msgstr "Bugungi tashriflar"
+
+msgid "Latest places"
+msgstr "Yangi joylar"
+
+msgid "No places yet."
+msgstr "Joylar hali yo'q."
+
+msgid "Most viewed"
+msgstr "Eng ko'p ko'rilgan"
+
+msgid "views"
+msgstr "ko'rish"
+
+msgid "No data yet."
+msgstr "Ma'lumotlar mavjud emas."
+
+msgid "Popular route searches"
+msgstr "Mashhur yo'nalish izlashlar"
+
+msgid "No searches yet."
+msgstr "Hali izlanmagan."
+
+msgid "AI concierge roadmap"
+msgstr "AI yordamchi rejasi"
+
+msgid ""
+"We're building a multilingual AI assistant to help travelers plan routes, "
+"book tables and discover hidden gems."
+msgstr ""
+"Sayohatchilar yo'nalish tuzishi, stol band qilishi va qiziqarli joylarni "
+"topishi uchun ko'p tilli AI yordamchini yaratmoqdamiz."
+
+msgid "Phase 1"
+msgstr "1-bosqich"
+
+msgid "Chatbot with travel FAQ in UZ/RU/EN."
+msgstr "UZ/RU/EN tillarida sayohat FAQ chatbot."
+
+msgid "Phase 2"
+msgstr "2-bosqich"
+
+msgid "Voice guide for city walks and museum tours."
+msgstr "Shahar sayrlari va muzeylar uchun ovozli gid."
+
+msgid "Phase 3"
+msgstr "3-bosqich"
+
+msgid "Personal trip planner with AI-driven recommendations."
+msgstr "AI tavsiyalari bilan shaxsiy sayohat rejasi."
+
+msgid "Coming soon: beta testers will be invited via admin dashboard notifications."
+msgstr "Tez orada: beta test uchun takliflar admin panelida yuboriladi."
+
+msgid "From city"
+msgstr "Qayerdan"
+
+msgid "To city"
+msgstr "Qayerga"
+
+msgid "Search"
+msgstr "Qidirish"
+
+msgid "Stations & contacts"
+msgstr "Bekatlar va kontaktlar"
+
+msgid "Bus"
+msgstr "Avtobus"
+
+msgid "Train"
+msgstr "Poyezd"
+
+msgid "Local taxis"
+msgstr "Mahalliy taksilar"
+
+msgid "Timetable (sample)"
+msgstr "Jadval (namuna)"
+
+msgid "Transport"
+msgstr "Transport"
+
+msgid "Time"
+msgstr "Vaqt"
+
+msgid "Notes"
+msgstr "Izoh"
+
+msgid "Choose two cities to discover how to travel between them."
+msgstr "Shaharlar orasida qanday borishni ko'rish uchun ikkita shahar tanlang."
+
+msgid "Popular searches"
+msgstr "Mashhur qidiruvlar"
+
+msgid "Previous"
+msgstr "Oldingi"
+
+msgid "Next"
+msgstr "Keyingi"
+
+msgid "Address"
+msgstr "Manzil"
+
+msgid "Not specified"
+msgstr "Ko'rsatilmagan"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Work hours"
+msgstr "Ish vaqti"
+
+msgid "Google Maps"
+msgstr "Google xaritalari"
+
+msgid "Yandex Maps"
+msgstr "Yandex xaritalari"
+
+msgid "Comments section will be available soon."
+msgstr "Izohlar bo'limi tez orada ishga tushadi."
+
+msgid "Filter by region or district to narrow down results."
+msgstr "Natijalarni aniqlashtirish uchun hudud yoki tuman bo'yicha filtrlang."
+
+msgid "Back to home"
+msgstr "Bosh sahifaga qaytish"
+
+msgid "Apply"
+msgstr "Qo'llash"
+
+msgid "Details"
+msgstr "Tafsilotlar"
+
+msgid "No places for this selection yet."
+msgstr "Bu tanlov bo'yicha joylar mavjud emas."
+
+msgid "Page"
+msgstr "Sahifa"
+
+msgid "Region"
+msgstr "Hudud"
+
+msgid "District"
+msgstr "Tuman"
+
+msgid "Filter"
+msgstr "Filtr"
+
+msgid "Top travel themes"
+msgstr "Eng mashhur mavzular"
+
+msgid "Categories will appear soon."
+msgstr "Kategoriyalar tez orada chiqadi."
+
+msgid "Recommended places"
+msgstr "Tavsiya etilgan joylar"
+
+msgid "results"
+msgstr "natija"
+
+msgid "Restaurants"
+msgstr "Restoranlar"
+
+msgid "View all"
+msgstr "Barchasini ko'rish"
+
+msgid "View details"
+msgstr "Batafsil ko'rish"
+
+msgid "No places yet. Add data from admin panel."
+msgstr "Hali joylar yo'q. Admin panelidan qo'shing."
+
+msgid "Uzbekistan travel guide"
+msgstr "O'zbekiston bo'yicha gid"
+
+msgid "Find restaurants, history, routes and essential services across Uzbekistan."
+msgstr "O'zbekiston bo'ylab restoranlar, tarixiy joylar, marshrutlar va xizmatlarni toping."
+
+msgid "Qayerdan – Qayerga routes"
+msgstr "\"Qayerdan – Qayerga\" marshrutlari"
+
+msgid "Intercity routes, stations and taxi contacts."
+msgstr "Shaharlararo yo'nalishlar, bekatlar va taksi kontaktlari."
+
+msgid "Transport tips between Uzbek cities."
+msgstr "O'zbekiston shaharlari orasida yurish bo'yicha maslahatlar."
+
+msgid "Visits last 7 days"
+msgstr "So'nggi 7 kun tashriflari"
+
+msgid "AI roadmap (coming soon)"
+msgstr "AI reja (tez orada)"
+
+msgid "Tourism Assistant"
+msgstr "Turizm yordamchisi"
+
+msgid "Ask me anything about tourism in Uzbekistan"
+msgstr "O'zbekistondagi turizm haqida menga savol bering"
+
+msgid "Hello! I'm your tourism assistant. Ask me about places to visit, travel tips, culture, food, or anything about Uzbekistan!"
+msgstr "Salom! Men sizning turizm yordamchingizman. Tashrif buyuradigan joylar, sayohat maslahatlari, madaniyat, ovqat yoki O'zbekiston haqida biron bir narsa haqida so'rang!"
+
+msgid "Ask a question about Uzbekistan tourism..."
+msgstr "O'zbekiston turizmi haqida savol bering..."
+
+msgid "Send"
+msgstr "Yuborish"
+
+msgid "Explore by Category"
+msgstr "Kategoriya bo'yicha qidirish"
+
+msgid "Discover amazing places, routes, and services across Uzbekistan"
+msgstr "O'zbekiston bo'ylab ajoyib joylar, marshrutlar va xizmatlarni toping"
+
+msgid "Services & Categories"
+msgstr "Xizmatlar va kategoriyalar"
+
+msgid "Discover Uzbekistan by themes and interests"
+msgstr "Mavzular va qiziqishlar bo'yicha O'zbekistoni kashf eting"
+
+msgid "All regions"
+msgstr "Barcha hududlar"
+
+msgid "All districts"
+msgstr "Barcha tumanlar"
+
+msgid "Apply Filters"
+msgstr "Filtrlarni qo'llash"
+
+msgid "Services"
+msgstr "Xizmatlar"
+
+msgid "place"
+msgstr "joy"
+

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-12 col-lg-7">
+        <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                {% if place.main_image %}
+                    <div class="carousel-item active">
+                        <img src="{{ place.main_image.url }}" class="d-block w-100 rounded" alt="{{ place.name }}" loading="lazy">
+                    </div>
+                {% else %}
+                    <div class="carousel-item active">
+                        <img src="{% static 'images/placeholder.webp' %}" class="d-block w-100 rounded" alt="{{ place.name }}" loading="lazy">
+                    </div>
+                {% endif %}
+                {% for image in gallery %}
+                    <div class="carousel-item {% if not place.main_image and forloop.first %}active{% endif %}">
+                        <img src="{{ image }}" class="d-block w-100 rounded" alt="{{ place.name }}" loading="lazy">
+                    </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">{% trans "Previous" %}</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">{% trans "Next" %}</span>
+            </button>
+        </div>
+    </div>
+    <div class="col-12 col-lg-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h4">{{ place.get_name }}</h2>
+                <p class="text-muted">{{ place.category.get_name }} · {{ place.region.name }}</p>
+                <p>{{ place.get_description }}</p>
+                <ul class="list-unstyled small">
+                    <li><strong>{% trans "Address" %}:</strong> {{ place.get_address|default:_("Not specified") }}</li>
+                    <li><strong>{% trans "Phone" %}:</strong>
+                        {% if place.phone %}
+                            <a href="tel:{{ place.phone }}">{{ place.phone }}</a>
+                        {% else %}
+                            {% trans "Not specified" %}
+                        {% endif %}
+                    </li>
+                    <li><strong>{% trans "Work hours" %}:</strong> {{ place.work_hours|default:_("Not specified") }}</li>
+                </ul>
+                <div class="d-flex gap-2 flex-wrap mb-3">
+                    {% if google_maps_link %}
+                        <a class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener" href="{{ google_maps_link }}">
+                            <i class="bi bi-geo-alt me-1"></i>{% trans "Google Maps" %}
+                        </a>
+                    {% endif %}
+                    {% if yandex_maps_link %}
+                        <a class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener" href="{{ yandex_maps_link }}">
+                            <i class="bi bi-geo-alt me-1"></i>{% trans "Yandex Maps" %}
+                        </a>
+                    {% endif %}
+                </div>
+                <div class="alert alert-info small">
+                    {% trans "Comments section will be available soon." %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
