@@ -135,7 +135,9 @@ class Place(models.Model):
     google_maps_link = models.URLField(_("Google Maps link"), blank=True)
     yandex_maps_link = models.URLField(_("Yandex Maps link"), blank=True)
     main_image = models.ImageField(upload_to="places/", blank=True)
-    gallery_images = models.JSONField(_("Gallery images (WebP)"), default=list, blank=True)
+    gallery_image_1 = models.ImageField(_("Gallery image 1"), upload_to="places/gallery/", blank=True)
+    gallery_image_2 = models.ImageField(_("Gallery image 2"), upload_to="places/gallery/", blank=True)
+    gallery_image_3 = models.ImageField(_("Gallery image 3"), upload_to="places/gallery/", blank=True)
     views_count = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -146,7 +148,7 @@ class Place(models.Model):
         ordering = ["name_uz"]
 
     def __str__(self):
-        return self.name_uz or (self.name if hasattr(self, 'name') else "") or ""
+        return self.name_uz or self.name_ru or self.name_en or "Unnamed Place"
 
     def get_name(self, language=None):
         """Get translated name based on current language"""
@@ -154,16 +156,11 @@ class Place(models.Model):
             from django.utils.translation import get_language
             language = get_language()
         
-        # Migration support: if new fields are empty, use legacy field
-        if not self.name_uz and hasattr(self, 'name') and self.name:
-            self.name_uz = self.name
-            self.save(update_fields=['name_uz'])
-        
         if language == 'ru' and self.name_ru:
             return self.name_ru
         elif language == 'en' and self.name_en:
             return self.name_en
-        return self.name_uz or (self.name if hasattr(self, 'name') else "") or ""
+        return self.name_uz or ""
 
     def get_description(self, language=None):
         """Get translated description based on current language"""
@@ -171,16 +168,11 @@ class Place(models.Model):
             from django.utils.translation import get_language
             language = get_language()
         
-        # Migration support: if new fields are empty, use legacy field
-        if not self.description_uz and hasattr(self, 'description') and self.description:
-            self.description_uz = self.description
-            self.save(update_fields=['description_uz'])
-        
         if language == 'ru' and self.description_ru:
             return self.description_ru
         elif language == 'en' and self.description_en:
             return self.description_en
-        return self.description_uz or (self.description if hasattr(self, 'description') else "") or ""
+        return self.description_uz or ""
 
     def get_address(self, language=None):
         """Get translated address based on current language"""
@@ -188,31 +180,22 @@ class Place(models.Model):
             from django.utils.translation import get_language
             language = get_language()
         
-        # Migration support: if new fields are empty, use legacy field
-        if not self.address_uz and hasattr(self, 'address') and self.address:
-            self.address_uz = self.address
-            self.save(update_fields=['address_uz'])
-        
         if language == 'ru' and self.address_ru:
             return self.address_ru
         elif language == 'en' and self.address_en:
             return self.address_en
-        return self.address_uz or (self.address if hasattr(self, 'address') else "") or ""
+        return self.address_uz or ""
 
-    @property
-    def name(self):
-        """Backward compatibility property"""
-        return self.get_name()
-
-    @property
-    def description(self):
-        """Backward compatibility property"""
-        return self.get_description()
-
-    @property
-    def address(self):
-        """Backward compatibility property"""
-        return self.get_address()
+    def get_gallery_images(self):
+        """Get list of gallery images"""
+        images = []
+        if self.gallery_image_1:
+            images.append(self.gallery_image_1)
+        if self.gallery_image_2:
+            images.append(self.gallery_image_2)
+        if self.gallery_image_3:
+            images.append(self.gallery_image_3)
+        return images
 
     def increment_views(self):
         self.views_count = models.F("views_count") + 1

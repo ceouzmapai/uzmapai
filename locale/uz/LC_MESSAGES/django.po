@@ -284,3 +284,96 @@ msgstr "Xizmatlar"
 msgid "place"
 msgstr "joy"
 
+msgid "Discover Uzbekistan"
+msgstr "O'zbekistoni kashf eting"
+
+msgid "Explore amazing places, local services, and travel routes across Uzbekistan. Your perfect trip starts here."
+msgstr "O'zbekiston bo'ylab ajoyib joylar, mahalliy xizmatlar va sayohat marshrutlarini qidirish. Sizning mukammal sayohatingiz bu yerdan boshlanadi."
+
+msgid "Explore Services"
+msgstr "Xizmatlarni qidirish"
+
+msgid "View Routes"
+msgstr "Marshrutlarni ko'rish"
+
+msgid "Filter Services"
+msgstr "Xizmatlarni filtrlash"
+
+msgid "Browse by Category"
+msgstr "Kategoriya bo'yicha qidirish"
+
+msgid "Find services by type and interests"
+msgstr "Turi va qiziqishlar bo'yicha xizmatlarni toping"
+
+msgid "All Services"
+msgstr "Barcha xizmatlar"
+
+msgid "Explore every service and place in Uzbekistan. Find what you need for your perfect trip."
+msgstr "O'zbekistondagi har bir xizmat va joyni qidirish. Sizning mukammal sayohatiniz uchun kerakli narsani toping."
+
+msgid "Learn more"
+msgstr "Ko'proq ma'lumot"
+
+msgid "Featured Places"
+msgstr "Tanlangan joylar"
+
+msgid "Hand-picked favorites from our community"
+msgstr "Bizning jamiyatdan qo'lda tanlangan sevimlilar"
+
+msgid "No places available yet."
+msgstr "Joylar hali mavjud emas."
+
+msgid "Please add data from the admin panel."
+msgstr "Iltimos, admin panelidan ma'lumot qo'shing."
+
+msgid "Back to Services"
+msgstr "Xizmatlar sahifasiga qaytish"
+
+msgid "AI Chat Assistant"
+msgstr "AI Chat yordamchisi"
+
+msgid "We're building an intelligent travel assistant to help you discover amazing places in Uzbekistan. Coming very soon!"
+msgstr "O'zbekistonda ajoyib joylarni kashf qilishga yordam berish uchun aqlli sayohat yordamchisini yaratmoqdamiz. Tez orada!"
+
+msgid "🚀 Under Construction"
+msgstr "🚀 Tayyorlanmoqda"
+
+msgid "Smart Search"
+msgstr "Aqlli qidirish"
+
+msgid "Ask questions about places, services, and get instant recommendations."
+msgstr "Joylar, xizmatlar haqida savol bering va darhol tavsiyalar oling."
+
+msgid "Personalized Recommendations"
+msgstr "Shaxsiy tavsiyalar"
+
+msgid "Get tailored suggestions based on your preferences and interests."
+msgstr "O'zingizning afzalliklaringiz va qiziqishlariningiz asosida moslashtirilgan tavsiyalar oling."
+
+msgid "Local Insights"
+msgstr "Mahalliy tushunchalar"
+
+msgid "Discover hidden gems and local favorites across Uzbekistan."
+msgstr "O'zbekiston bo'ylab yashirin gavhayrlar va mahalliy sevimlilarni kashf eting."
+
+msgid "Multi-Language Support"
+msgstr "Ko'p tilni qo'llab-quvvatlash"
+
+msgid "Chat in Uzbek, Russian, or English for comfortable communication."
+msgstr "Qulaylik uchun o'zbek, rus yoki ingliz tilida suhbat qiling."
+
+msgid "Be the First to Try It!"
+msgstr "Birinchi bo'lib uni sinab ko'ring!"
+
+msgid "Check back soon or visit the Services page to explore manually."
+msgstr "Tez orada qaytib bering yoki Xizmatlar sahifasini tashrif buyuring."
+
+msgid "Explore Services Now"
+msgstr "Xizmatlarni hozir qidirish"
+
+msgid "AI Chat"
+msgstr "AI Chat"
+
+msgid "Ask the assistant. DB results are shown as cards."
+msgstr "Yordamchiga savol bering. DB natijalar kartochka sifatida ko'rsatiladi."
+

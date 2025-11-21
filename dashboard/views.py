@@ -14,3 +14,15 @@ class AIRoadmapView(TemplateView):
             }
         )
         return context
+
+
+class AIChatView(TemplateView):
+    template_name = "dashboard/ai_chat.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update({
+            "page_title": _("AI Chat"),
+            "page_description": _("Ask the assistant. DB results are shown as cards."),
+        })
+        return context

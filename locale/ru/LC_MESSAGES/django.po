@@ -282,3 +282,96 @@ msgstr "Услуги"
 msgid "place"
 msgstr "место"
 
+msgid "Discover Uzbekistan"
+msgstr "Откройте Узбекистан"
+
+msgid "Explore amazing places, local services, and travel routes across Uzbekistan. Your perfect trip starts here."
+msgstr "Откройте удивительные места, местные услуги и маршруты по всему Узбекистану. Ваше идеальное путешествие начинается здесь."
+
+msgid "Explore Services"
+msgstr "Исследовать услуги"
+
+msgid "View Routes"
+msgstr "Посмотреть маршруты"
+
+msgid "Filter Services"
+msgstr "Фильтровать услуги"
+
+msgid "Browse by Category"
+msgstr "Просмотр по категориям"
+
+msgid "Find services by type and interests"
+msgstr "Найдите услуги по типу и интересам"
+
+msgid "All Services"
+msgstr "Все услуги"
+
+msgid "Explore every service and place in Uzbekistan. Find what you need for your perfect trip."
+msgstr "Изучите все услуги и места в Узбекистане. Найдите все необходимое для идеального путешествия."
+
+msgid "Learn more"
+msgstr "Узнать больше"
+
+msgid "Featured Places"
+msgstr "Избранные места"
+
+msgid "Hand-picked favorites from our community"
+msgstr "Любимые места, подобранные нашим сообществом"
+
+msgid "No places available yet."
+msgstr "Мест пока нет."
+
+msgid "Please add data from the admin panel."
+msgstr "Пожалуйста, добавьте данные из админ-панели."
+
+msgid "Back to Services"
+msgstr "Вернуться к услугам"
+
+msgid "AI Chat Assistant"
+msgstr "AI-помощник для чата"
+
+msgid "We're building an intelligent travel assistant to help you discover amazing places in Uzbekistan. Coming very soon!"
+msgstr "Мы создаем интеллектуального туристического помощника, чтобы помочь вам открыть удивительные места в Узбекистане. Скоро!"
+
+msgid "🚀 Under Construction"
+msgstr "🚀 В разработке"
+
+msgid "Smart Search"
+msgstr "Умный поиск"
+
+msgid "Ask questions about places, services, and get instant recommendations."
+msgstr "Задавайте вопросы о местах, услугах и получайте мгновенные рекомендации."
+
+msgid "Personalized Recommendations"
+msgstr "Персональные рекомендации"
+
+msgid "Get tailored suggestions based on your preferences and interests."
+msgstr "Получайте рекомендации, адаптированные к вашим предпочтениям и интересам."
+
+msgid "Local Insights"
+msgstr "Местные знания"
+
+msgid "Discover hidden gems and local favorites across Uzbekistan."
+msgstr "Откройте скрытые жемчужины и местные любимые места по всему Узбекистану."
+
+msgid "Multi-Language Support"
+msgstr "Поддержка нескольких языков"
+
+msgid "Chat in Uzbek, Russian, or English for comfortable communication."
+msgstr "Общайтесь на узбекском, русском или английском языке для удобного общения."
+
+msgid "Be the First to Try It!"
+msgstr "Первым попробуйте!"
+
+msgid "Check back soon or visit the Services page to explore manually."
+msgstr "Вернитесь в ближайшее время или посетите страницу Услуги для самостоятельного изучения."
+
+msgid "Explore Services Now"
+msgstr "Исследовать услуги сейчас"
+
+msgid "AI Chat"
+msgstr "AI Чат"
+
+msgid "Ask the assistant. DB results are shown as cards."
+msgstr "Спросите помощника. Результаты БД отображаются как карточки."
+

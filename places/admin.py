@@ -59,7 +59,11 @@ class PlaceAdmin(ModelAdmin):
             "fields": ("name_en", "description_en", "address_en")
         }),
         (_("General"), {
-            "fields": ("category", "region", "district", "phone", "work_hours", "google_maps_link", "yandex_maps_link", "main_image", "gallery_images")
+            "fields": ("category", "region", "district", "phone", "work_hours", "google_maps_link", "yandex_maps_link", "main_image")
+        }),
+        (_("Gallery"), {
+            "fields": ("gallery_image_1", "gallery_image_2", "gallery_image_3"),
+            "description": _("Upload up to 3 additional images for the gallery (optional)")
         }),
         (_("Statistics"), {
             "fields": ("views_count", "created_at", "updated_at")

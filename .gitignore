@@ -9,15 +9,15 @@ local_settings.py
 .env
 venv/
 env/
-
+db.sqlite3
 # Editor-specific files (e.g., PyCharm, VS Code)
 .idea/
 .vscode/
-
+.venv/
 # Operating System files
 .DS_Store
 Thumbs.db
-
+.github/
 # Other common files to ignore
 .coverage
 .tox/
@@ -25,3 +25,4 @@ Thumbs.db
 build/
 dist/
 *.egg-info/
+media/

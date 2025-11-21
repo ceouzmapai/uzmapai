@@ -12,16 +12,33 @@ from .models import Category, Place, District
 
 
 class CategoryOverviewView(TemplateView):
+    """Legacy view repurposed to show services (places) instead of categories.
+
+    This view now provides a `places` context variable that templates should
+    iterate over. It keeps the same template `places/categories.html` but the
+    markup has been updated to treat entries as `Place` instances.
+    """
     template_name = "places/categories.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        categories = Category.objects.order_by("name_ru")
+        places = (
+            Place.objects.select_related("category", "region", "district")
+            .order_by("-created_at")
+        )
+        # Apply optional region/district filters from query params to match home behaviour
+        region = self.request.GET.get("region")
+        district = self.request.GET.get("district")
+        if region:
+            places = places.filter(region_id=region)
+        if district:
+            places = places.filter(district_id=district)
+
         context.update(
             {
-                "categories": categories,
-                "page_title": _("Tour categories"),
-                "page_description": _("Discover Uzbekistan by themes and interests."),
+                "places": places,
+                "page_title": _("Services"),
+                "page_description": _("Discover services across Uzbekistan."),
             }
         )
         return context
@@ -86,7 +103,6 @@ class PlaceDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         place = self.object
-        gallery = place.gallery_images or []
         
         from django.utils.translation import get_language
         lang = get_language()
@@ -107,7 +123,6 @@ class PlaceDetailView(DetailView):
         
         context.update(
             {
-                "gallery": gallery,
                 "google_maps_link": google_maps_link,
                 "yandex_maps_link": yandex_maps_link,
                 "page_title": f"{place_name} | Tourist Uz",

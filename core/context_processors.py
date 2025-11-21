@@ -65,8 +65,8 @@ def sidebar_context(request):
 
 def seo_defaults(request):
     return {
-        "meta_title": "Tourist Uz",
-        "meta_description": "Uzbekistan travel guide with places, routes, and essential services.",
+        "meta_title": "UzmapAI",
+        "meta_description": "UzmapAI — Uzbekistan travel guide with places, routes, and essential services.",
         "meta_image": request.build_absolute_uri("/static/images/cover.webp")
         if request
         else "/static/images/cover.webp",

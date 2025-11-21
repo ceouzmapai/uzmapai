@@ -2,349 +2,304 @@
 {% load static i18n %}
 
 {% block content %}
-<!-- Google Gemini Chatbot - First on Page -->
-<div class="mb-8 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border border-blue-200 shadow-lg p-6">
-    <div class="flex items-center gap-3 mb-4">
-        <div class="p-2 bg-blue-600 rounded-lg">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
-            </svg>
+<!-- Hero Section with Gradient Background -->
+<div class="mb-12 bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 rounded-3xl p-8 md:p-12 lg:p-16 text-white overflow-hidden relative">
+    <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22white%22 stroke-width=%221%22/></svg>'); background-size: 50px 50px;"></div>
+    <div class="relative z-10">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+            {% trans "Discover Uzbekistan" %}
+        </h1>
+        <p class="text-lg md:text-xl text-blue-100 max-w-2xl mb-8 leading-relaxed">
+            {% trans "Explore amazing places, local services, and travel routes across Uzbekistan. Your perfect trip starts here." %}
+        </p>
+        <div class="flex gap-4 flex-wrap">
+            <a href="#services" class="px-6 py-3 bg-white text-blue-700 font-semibold rounded-lg hover:bg-blue-50 transition-all shadow-lg transform hover:scale-105">
+                {% trans "Explore Services" %}
+            </a>
+            <a href="{% url 'routes:index' %}" class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-400 transition-all border border-blue-400 transform hover:scale-105">
+                {% trans "View Routes" %}
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Header Filter Section -->
+<div class="mb-12">
+    <div class="flex items-center gap-2 mb-4">
+        <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-.293.707L13 8v5a1 1 0 01-.293.707l-2 2A1 1 0 0110 16h-4a1 1 0 01-.707-.293l-2-2A1 1 0 014 13V8L3.293 5.707A1 1 0 013 5V3z" clip-rule="evenodd"/></svg>
+        <h2 class="text-2xl font-bold text-gray-900">{% trans "Filter Services" %}</h2>
+    </div>
+    <form method="get" action="{% url 'places:categories' %}" id="headerFilter" data-district-url="{% url 'places:districts' %}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end bg-white p-6 md:p-8 rounded-2xl border border-gray-100 shadow-md">
+        <div>
+            <label for="headerRegion" class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Region" %}</label>
+            <select id="headerRegion" name="region" class="w-full px-4 py-3 text-sm border-2 border-gray-200 rounded-lg bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none transition-all">
+                <option value="">{% trans "All regions" %}</option>
+                {% for region in sidebar_regions %}
+                    <option value="{{ region.id }}" {% if selected_region == region.id|stringformat:"s" %}selected{% endif %}>{{ region.name }}</option>
+                {% endfor %}
+            </select>
         </div>
         <div>
-            <h2 class="text-xl font-bold text-gray-900">{% trans "Tourism Assistant" %}</h2>
-            <p class="text-sm text-gray-600">{% trans "Ask me anything about tourism in Uzbekistan" %}</p>
+            <label for="headerDistrict" class="block text-sm font-semibold text-gray-700 mb-2">{% trans "District" %}</label>
+            <select id="headerDistrict" name="district" class="w-full px-4 py-3 text-sm border-2 border-gray-200 rounded-lg bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none transition-all">
+                <option value="">{% trans "All districts" %}</option>
+                {% for district in sidebar_districts %}
+                    <option value="{{ district.id }}" {% if selected_district == district.id|stringformat:"s" %}selected{% endif %}>{{ district.name }}</option>
+                {% endfor %}
+            </select>
         </div>
+        <div>
+            <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-md hover:shadow-lg transform hover:scale-105">
+                {% trans "Apply Filters" %}
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Featured Categories Section -->
+<div class="mb-16">
+    <div class="mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{% trans "Browse by Category" %}</h2>
+        <p class="text-gray-600 text-lg">{% trans "Find services by type and interests" %}</p>
     </div>
-    
-    <div id="chatbotContainer" class="bg-white rounded-xl border border-gray-200 shadow-sm">
-        <div id="chatbotMessages" class="h-64 overflow-y-auto p-4 space-y-3">
-            <div class="flex items-start gap-3">
-                <div class="p-2 bg-blue-100 rounded-lg">
-                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        {% for category in featured_categories %}
+            <a href="{% url 'places:category' category.slug %}" class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-md hover:shadow-lg transition-all transform hover:scale-105 hover:-translate-y-1 text-white p-6 min-h-[180px] flex flex-col justify-between no-underline">
+                <div class="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22white%22 stroke-width=%221%22/></svg>'); background-size: 50px 50px;"></div>
+                <div class="relative z-10">
+                    <h3 class="text-lg font-bold mb-2">{{ category.name }}</h3>
+                    <p class="text-sm text-blue-100">{{ category.places_count }} {% trans "places" %}</p>
+                </div>
+                <div class="relative z-10 text-right">
+                    <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
                 </div>
-                <div class="flex-1">
-                    <p class="text-sm text-gray-700">
-                        {% trans "Hello! I'm your tourism assistant. Ask me about places to visit, travel tips, culture, food, or anything about Uzbekistan!" %}
-                    </p>
-                </div>
-            </div>
-        </div>
-        <div class="border-t border-gray-200 p-4">
-            <form id="chatbotForm" class="flex gap-2">
-                <input 
-                    type="text" 
-                    id="chatbotInput" 
-                    placeholder="{% trans 'Ask a question about Uzbekistan tourism...' %}"
-                    class="flex-1 px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    required
-                >
-                <button 
-                    type="submit"
-                    class="px-6 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
-                >
-                    {% trans "Send" %}
-                </button>
-            </form>
-        </div>
+            </a>
+        {% endfor %}
     </div>
 </div>
 
-<!-- Hero Section -->
-<div class="mb-12">
-    <h1 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">
-        {% trans "Plan your trip in Uzbekistan" %}
-    </h1>
-    <p class="text-gray-600 text-lg">
-        {% trans "Discover amazing places, routes, and services across Uzbekistan" %}
-    </p>
-</div>
-
-<!-- Category Cards Grid -->
-<div class="mb-12">
-    <h2 class="text-xl font-semibold text-gray-900 mb-6">{% trans "Explore by Category" %}</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {% for category in featured_categories %}
-            <a 
-                href="{% url 'places:category' category.slug %}" 
-                class="group relative overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-200"
-            >
-                <div class="relative h-48 overflow-hidden">
-                    {% if category.image %}
-                        <img 
-                            src="{{ category.image.url }}"
-                            alt="{{ category.get_name }}"
-                            loading="lazy"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+<!-- Explore Services (featured) -->
+<div class="mb-16" id="services">
+    <div class="mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{% trans "Explore Services" %}</h2>
+        <p class="text-gray-600 text-lg">{% trans "Discover the best places and services in Uzbekistan" %}</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for place in recommended_places %}
+            <a href="{% url 'places:detail' place.pk %}" class="group block bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden no-underline transform hover:scale-105 hover:-translate-y-1">
+                <div class="relative h-56 overflow-hidden bg-gray-200">
+                    <div id="homeCarousel-{{ place.pk }}" class="carousel slide h-full" data-bs-ride="carousel" data-bs-interval="4000" data-bs-touch="true" data-bs-pause="false">
+                        <div class="carousel-inner h-full">
+                            {% if place.main_image %}
+                                <div class="carousel-item active h-full">
+                                    <img src="/media/{{ place.main_image }}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            {% else %}
+                                <div class="carousel-item active h-full">
+                                    <img src="{% static 'images/placeholder.webp' %}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            {% endif %}
+                            {% if place.gallery_image_1 %}
+                                <div class="carousel-item h-full">
+                                    <img src="/media/{{ place.gallery_image_1 }}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            {% endif %}
+                            {% if place.gallery_image_2 %}
+                                <div class="carousel-item h-full">
+                                    <img src="/media/{{ place.gallery_image_2 }}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            {% endif %}
+                            {% if place.gallery_image_3 %}
+                                <div class="carousel-item h-full">
+                                    <img src="/media/{{ place.gallery_image_3 }}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute top-3 right-3 z-10">
+                        <button 
+                            onclick="event.stopPropagation(); toggleFavorite({{ place.pk }});"
+                            data-place-id="{{ place.pk }}"
+                            class="favorite-btn p-2.5 bg-white/95 rounded-full shadow-lg hover:bg-white transition-all backdrop-blur-sm transform hover:scale-110"
+                            aria-label="Add to favorites"
                         >
-                    {% else %}
-                        <img 
-                            src="{% static 'images/featured/'|add:category.slug|add:'.webp' %}"
-                            alt="{{ category.get_name }}"
-                            loading="lazy"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            onerror="this.src='{% static 'images/placeholder.webp' %}'"
-                        >
-                    {% endif %}
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <svg 
+                                class="w-5 h-5 {% if place.pk|stringformat:"s" in favorites %}fill-red-500 text-red-500{% else %}fill-none text-gray-800{% endif %}" 
+                                stroke="currentColor" 
+                                viewBox="0 0 24 24"
+                            >
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" 
+                                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
                 <div class="p-6">
-                    <div class="flex items-center gap-3 mb-2">
-                        {% if category.icon %}
-                            <div class="p-2 bg-blue-50 rounded-lg">
-                                <i class="{{ category.icon }} text-blue-600 text-xl"></i>
-                            </div>
-                        {% endif %}
-                        <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
-                            {{ category.get_name }}
-                        </h3>
+                    <div class="inline-block px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full mb-2">
+                        {{ place.category.get_name }}
                     </div>
-                    <p class="text-sm text-gray-600 mb-3 line-clamp-2">
-                        {% if category.get_description %}
-                            {{ category.get_description }}
-                        {% elif category.slug == "restaurants" %}
-                            {% trans "Discover authentic Uzbek cuisine and dining experiences" %}
-                        {% elif category.slug == "historical-places" %}
-                            {% trans "Explore ancient cities, monuments, and cultural heritage sites" %}
-                        {% elif category.slug == "nature" %}
-                            {% trans "Experience breathtaking natural landscapes and outdoor adventures" %}
-                        {% elif category.slug == "parks" %}
-                            {% trans "Visit beautiful parks and recreational areas" %}
-                        {% elif category.slug == "essential-services" %}
-                            {% trans "Find hospitals, police stations, embassies, and essential services" %}
-                        {% else %}
-                            {% trans "Explore places in this category" %}
-                        {% endif %}
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+                        {{ place.get_name }}
+                    </h3>
+                    <p class="text-sm text-gray-500 mb-3 flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                        {{ place.region.name }}
                     </p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm font-medium text-gray-500">
-                            {{ category.places_count|default:0 }} {% trans "place" %}{{ category.places_count|default:0|pluralize }}
-                        </span>
-                        <svg class="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <p class="text-sm text-gray-600 line-clamp-2 mb-4">
+                        {{ place.get_address }}
+                    </p>
+                    <div class="flex items-center gap-2 text-sm text-blue-600 font-semibold group-hover:text-blue-700">
+                        {% trans "View details" %}
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                         </svg>
                     </div>
                 </div>
             </a>
-        {% empty %}
-            <div class="col-span-full text-center py-12">
-                <p class="text-gray-500">{% trans "Categories will appear soon." %}</p>
-            </div>
         {% endfor %}
     </div>
 </div>
 
 <!-- Recommended Places -->
 {% if recommended_places %}
-    <div class="mb-8">
-        <div class="flex items-center justify-between mb-6">
-            <h2 class="text-xl font-semibold text-gray-900">{% trans "Recommended Places" %}</h2>
+    <div class="mb-16">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-1">{% trans "Featured Places" %}</h2>
+                <p class="text-gray-600">{% trans "Hand-picked favorites from our community" %}</p>
+            </div>
             <div class="flex items-center gap-4">
-                <span class="text-sm text-gray-500">{{ results_count }} {% trans "results" %}</span>
+                <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">{{ results_count }} {% trans "places" %}</span>
                 <a 
                     href="{% url 'places:categories' %}" 
-                    class="text-sm font-medium text-blue-600 hover:text-blue-700"
+                    class="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
                 >
                     {% trans "View all" %} →
                 </a>
             </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {% for place in recommended_places %}
-                <div 
-                    data-place-modal="{{ place.pk }}"
-                    class="group cursor-pointer bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-200 overflow-hidden"
-                >
-                    <div class="relative h-48 overflow-hidden">
-                        {% if place.main_image %}
-                            <img 
-                                src="{{ place.main_image.url }}" 
-                                alt="{{ place.get_name }}" 
-                                loading="lazy"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            >
-                        {% else %}
-                            <img 
-                                src="{% static 'images/placeholder.webp' %}" 
-                                alt="{{ place.get_name }}" 
-                                loading="lazy"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            >
-                        {% endif %}
-                        <div class="absolute top-3 right-3">
+                <a href="{% url 'places:detail' place.pk %}" class="group block bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden no-underline transform hover:scale-105 hover:-translate-y-1">
+                    <div class="relative h-56 overflow-hidden bg-gray-200">
+                        <div id="recCarousel-{{ place.pk }}" class="carousel slide h-full" data-bs-ride="carousel" data-bs-interval="4000" data-bs-touch="true" data-bs-pause="false">
+                            <div class="carousel-inner h-full">
+                                {% if place.main_image %}
+                                    <div class="carousel-item active h-full">
+                                        <img src="/media/{{ place.main_image }}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                {% else %}
+                                    <div class="carousel-item active h-full">
+                                        <img src="{% static 'images/placeholder.webp' %}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                {% endif %}
+                                {% if place.gallery_image_1 %}
+                                    <div class="carousel-item h-full">
+                                        <img src="/media/{{ place.gallery_image_1 }}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                {% endif %}
+                                {% if place.gallery_image_2 %}
+                                    <div class="carousel-item h-full">
+                                        <img src="/media/{{ place.gallery_image_2 }}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                {% endif %}
+                                {% if place.gallery_image_3 %}
+                                    <div class="carousel-item h-full">
+                                        <img src="/media/{{ place.gallery_image_3 }}" class="d-block w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" alt="{{ place.get_name }}" loading="eager" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-3 right-3 z-10">
                             <button 
                                 onclick="event.stopPropagation(); toggleFavorite({{ place.pk }});"
                                 data-place-id="{{ place.pk }}"
-                                class="favorite-btn p-2 bg-white/90 rounded-full shadow-lg hover:bg-white transition-colors backdrop-blur-sm"
+                                class="favorite-btn p-2.5 bg-white/95 rounded-full shadow-lg hover:bg-white transition-all backdrop-blur-sm transform hover:scale-110"
                                 aria-label="Add to favorites"
                             >
                                 <svg 
-                                    class="w-5 h-5 {% if place.pk|stringformat:"s" in favorites %}fill-red-500 text-red-500{% else %}fill-none text-gray-700{% endif %}" 
+                                    class="w-5 h-5 {% if place.pk|stringformat:"s" in favorites %}fill-red-500 text-red-500{% else %}fill-none text-gray-800{% endif %}" 
                                     stroke="currentColor" 
                                     viewBox="0 0 24 24"
                                 >
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" 
                                           d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
                                 </svg>
                             </button>
                         </div>
                     </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-semibold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
+                    <div class="p-6">
+                        <div class="inline-block px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full mb-2">
+                            {{ place.category.get_name }}
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
                             {{ place.get_name }}
                         </h3>
-                        <p class="text-sm text-gray-500 mb-2">
-                            {{ place.category.get_name }} · {{ place.region.name }}
+                        <p class="text-sm text-gray-500 mb-3 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                            {{ place.region.name }}
                         </p>
-                        <p class="text-sm text-gray-600 line-clamp-2 mb-3">
+                        <p class="text-sm text-gray-600 line-clamp-2 mb-4">
                             {{ place.get_address }}
                         </p>
-                        <div class="flex items-center gap-2 text-sm text-blue-600 font-medium">
+                        <div class="flex items-center gap-2 text-sm text-blue-600 font-semibold group-hover:text-blue-700">
                             {% trans "View details" %}
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                             </svg>
                         </div>
                     </div>
-                </div>
+                </a>
             {% endfor %}
         </div>
     </div>
 {% else %}
-    <div class="text-center py-12 bg-white rounded-xl border border-gray-200">
-        <p class="text-gray-500">{% trans "No places yet. Add data from admin panel." %}</p>
+    <div class="text-center py-16 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-100">
+        <svg class="w-16 h-16 text-blue-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+        </svg>
+        <p class="text-gray-600 text-lg font-medium">{% trans "No places available yet." %}</p>
+        <p class="text-gray-500 text-sm mt-2">{% trans "Please add data from the admin panel." %}</p>
     </div>
 {% endif %}
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    // Initialize favorites on page load
+    // Initialize favorites on page load and wire header filter district loading
     document.addEventListener('DOMContentLoaded', () => {
         if (typeof updateFavoriteButtons === 'function') {
             updateFavoriteButtons();
         }
-        
-        // Chatbot functionality
-        const chatbotForm = document.getElementById('chatbotForm');
-        const chatbotInput = document.getElementById('chatbotInput');
-        const chatbotMessages = document.getElementById('chatbotMessages');
-        let conversationHistory = [];
-        
-        if (chatbotForm) {
-            chatbotForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const message = chatbotInput.value.trim();
-                if (!message) return;
-                
-                // Add user message to UI
-                const userMsg = document.createElement('div');
-                userMsg.className = 'flex items-start gap-3 justify-end';
-                userMsg.innerHTML = `
-                    <div class="flex-1 text-right">
-                        <p class="text-sm text-gray-700 bg-blue-50 rounded-lg px-4 py-2 inline-block">${message}</p>
-                    </div>
-                    <div class="p-2 bg-gray-100 rounded-lg">
-                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                        </svg>
-                    </div>
-                `;
-                chatbotMessages.appendChild(userMsg);
-                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-                
-                // Disable input
-                chatbotInput.disabled = true;
-                chatbotInput.value = '';
-                
-                // Add loading indicator
-                const loadingMsg = document.createElement('div');
-                loadingMsg.className = 'flex items-start gap-3';
-                loadingMsg.id = 'loadingMsg';
-                loadingMsg.innerHTML = `
-                    <div class="p-2 bg-blue-100 rounded-lg">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                        </svg>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex gap-1">
-                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
-                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
-                        </div>
-                    </div>
-                `;
-                chatbotMessages.appendChild(loadingMsg);
-                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-                
-                // Add to history
-                conversationHistory.push({ role: 'user', content: message });
-                
-                try {
-                    const response = await fetch('/api/chatbot/', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]')?.value || ''
-                        },
-                        body: JSON.stringify({
-                            message: message,
-                            history: conversationHistory
-                        })
-                    });
-                    
-                    const data = await response.json();
-                    
-                    // Remove loading
-                    loadingMsg.remove();
-                    
-                    if (data.error) {
-                        throw new Error(data.error);
-                    }
-                    
-                    // Add assistant response
-                    const assistantMsg = document.createElement('div');
-                    assistantMsg.className = 'flex items-start gap-3';
-                    assistantMsg.innerHTML = `
-                        <div class="p-2 bg-blue-100 rounded-lg">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                            </svg>
-                        </div>
-                        <div class="flex-1">
-                            <p class="text-sm text-gray-700 whitespace-pre-wrap">${data.response}</p>
-                        </div>
-                    `;
-                    chatbotMessages.appendChild(assistantMsg);
-                    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-                    
-                    // Add to history
-                    conversationHistory.push({ role: 'assistant', content: data.response });
-                    
-                } catch (error) {
-                    loadingMsg.remove();
-                    const errorMsg = document.createElement('div');
-                    errorMsg.className = 'flex items-start gap-3';
-                    errorMsg.innerHTML = `
-                        <div class="p-2 bg-red-100 rounded-lg">
-                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <div class="flex-1">
-                            <p class="text-sm text-red-600">${error.message || 'Failed to get response. Please try again.'}</p>
-                        </div>
-                    `;
-                    chatbotMessages.appendChild(errorMsg);
-                }
-                
-                // Re-enable input
-                chatbotInput.disabled = false;
-                chatbotInput.focus();
-            });
-        }
+
+        const headerFilter = document.getElementById('headerFilter');
+        if (!headerFilter) return;
+        const regionSelect = document.getElementById('headerRegion');
+        const districtSelect = document.getElementById('headerDistrict');
+        const districtUrl = headerFilter.dataset.districtUrl;
+
+        regionSelect?.addEventListener('change', async (e) => {
+            const regionId = e.target.value;
+            // Fetch districts for selected region
+            try {
+                const res = await fetch(districtUrl + '?region_id=' + encodeURIComponent(regionId));
+                const data = await res.json();
+                // clear options
+                districtSelect.innerHTML = '<option value="">{% trans "All districts" %}</option>';
+                data.results.forEach(d => {
+                    const opt = document.createElement('option');
+                    opt.value = d.id;
+                    opt.textContent = d.name;
+                    districtSelect.appendChild(opt);
+                });
+            } catch (err) {
+                console.error('Failed to load districts', err);
+            }
+        });
     });
 </script>
 {% endblock %}

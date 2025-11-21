@@ -2,70 +2,167 @@
 {% load static i18n %}
 
 {% block content %}
-<div class="row g-4">
-    <div class="col-12 col-lg-7">
-        <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-                {% if place.main_image %}
-                    <div class="carousel-item active">
-                        <img src="{{ place.main_image.url }}" class="d-block w-100 rounded" alt="{{ place.name }}" loading="lazy">
-                    </div>
-                {% else %}
-                    <div class="carousel-item active">
-                        <img src="{% static 'images/placeholder.webp' %}" class="d-block w-100 rounded" alt="{{ place.name }}" loading="lazy">
+<div class="mb-8">
+    <a href="{% url 'places:categories' %}" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-700 transition-colors mb-6">
+        <svg class="w-5 h-5 transform -rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+        {% trans "Back to Services" %}
+    </a>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+    <div class="lg:col-span-2">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl group bg-gray-200" style="aspect-ratio: 16/9;">
+            <!-- Main Carousel -->
+            <div id="galleryCarousel" class="carousel slide h-full w-full" data-bs-ride="carousel" data-bs-interval="3000" data-bs-touch="true" data-bs-pause="false">
+                <div class="carousel-inner h-full w-full rounded-3xl overflow-hidden">
+                    {% if place.main_image %}
+                        <div class="carousel-item active" style="height: 100%;">
+                            <img src="/media/{{ place.main_image }}" alt="{{ place.get_name }}" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
+                        </div>
+                    {% else %}
+                        <div class="carousel-item active" style="height: 100%;">
+                            <img src="{% static 'images/placeholder.webp' %}" alt="{{ place.get_name }}" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
+                        </div>
+                    {% endif %}
+                    
+                    {% if place.gallery_image_1 %}
+                        <div class="carousel-item" style="height: 100%;">
+                            <img src="/media/{{ place.gallery_image_1 }}" alt="{{ place.get_name }}" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
+                        </div>
+                    {% endif %}
+                    
+                    {% if place.gallery_image_2 %}
+                        <div class="carousel-item" style="height: 100%;">
+                            <img src="/media/{{ place.gallery_image_2 }}" alt="{{ place.get_name }}" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
+                        </div>
+                    {% endif %}
+                    
+                    {% if place.gallery_image_3 %}
+                        <div class="carousel-item" style="height: 100%;">
+                            <img src="/media/{{ place.gallery_image_3 }}" alt="{{ place.get_name }}" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="eager">
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Custom Navigation Buttons -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev" style="background: linear-gradient(to left, transparent, rgba(0,0,0,0.3)); width: 80px; left: 0; opacity: 1;">
+                    <span class="carousel-control-prev-icon" style="background-image: url('data:image/svg+xml;charset=utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22white%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z%22/%3E%3C/svg%3E'); filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next" style="background: linear-gradient(to right, transparent, rgba(0,0,0,0.3)); width: 80px; right: 0; opacity: 1;">
+                    <span class="carousel-control-next-icon" style="background-image: url('data:image/svg+xml;charset=utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22white%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z%22/%3E%3C/svg%3E'); filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+
+                <!-- Dot Indicators -->
+                <div class="carousel-indicators" style="bottom: 16px;">
+                    {% if place.main_image %}
+                        <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0" class="active" style="width: 10px; height: 10px; border-radius: 50%; background-color: rgba(255,255,255,0.7); border: none; cursor: pointer;"></button>
+                    {% endif %}
+                    {% if place.gallery_image_1 %}
+                        <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1" style="width: 10px; height: 10px; border-radius: 50%; background-color: rgba(255,255,255,0.5); border: none; cursor: pointer;"></button>
+                    {% endif %}
+                    {% if place.gallery_image_2 %}
+                        <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="2" style="width: 10px; height: 10px; border-radius: 50%; background-color: rgba(255,255,255,0.5); border: none; cursor: pointer;"></button>
+                    {% endif %}
+                    {% if place.gallery_image_3 %}
+                        <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="3" style="width: 10px; height: 10px; border-radius: 50%; background-color: rgba(255,255,255,0.5); border: none; cursor: pointer;"></button>
+                    {% endif %}
+                </div>
+
+                <!-- Image Counter -->
+                <div class="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-full bg-black/40 text-white text-sm font-semibold backdrop-blur-sm" style="background-color: rgba(0,0,0,0.5);">
+                    <span class="carousel-counter">1</span>/<span class="carousel-total">{% if place.gallery_image_3 %}4{% elif place.gallery_image_2 %}3{% elif place.gallery_image_1 %}2{% else %}1{% endif %}</span>
+                </div>
+            </div>
+        </div>
+    </div>    <!-- Info Column -->
+    <div class="lg:col-span-1">
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-lg p-8 sticky top-8">
+            <div class="inline-block px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full mb-4">
+                {{ place.category.get_name }}
+            </div>
+            
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">{{ place.get_name }}</h1>
+            
+            <p class="text-gray-500 mb-6 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                {{ place.region.name }}
+            </p>
+
+            <div class="space-y-4 mb-6 pb-6 border-b border-gray-200">
+                {% if place.get_address %}
+                    <div>
+                        <p class="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1">{% trans "Address" %}</p>
+                        <p class="text-gray-900 font-medium">{{ place.get_address }}</p>
                     </div>
                 {% endif %}
-                {% for image in gallery %}
-                    <div class="carousel-item {% if not place.main_image and forloop.first %}active{% endif %}">
-                        <img src="{{ image }}" class="d-block w-100 rounded" alt="{{ place.name }}" loading="lazy">
+
+                {% if place.phone %}
+                    <div>
+                        <p class="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1">{% trans "Phone" %}</p>
+                        <a href="tel:{{ place.phone }}" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">{{ place.phone }}</a>
                     </div>
-                {% endfor %}
+                {% endif %}
+
+                {% if place.work_hours %}
+                    <div>
+                        <p class="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1">{% trans "Work Hours" %}</p>
+                        <p class="text-gray-900">{{ place.work_hours }}</p>
+                    </div>
+                {% endif %}
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">{% trans "Previous" %}</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">{% trans "Next" %}</span>
-            </button>
-        </div>
-    </div>
-    <div class="col-12 col-lg-5">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h2 class="h4">{{ place.get_name }}</h2>
-                <p class="text-muted">{{ place.category.get_name }} · {{ place.region.name }}</p>
-                <p>{{ place.get_description }}</p>
-                <ul class="list-unstyled small">
-                    <li><strong>{% trans "Address" %}:</strong> {{ place.get_address|default:_("Not specified") }}</li>
-                    <li><strong>{% trans "Phone" %}:</strong>
-                        {% if place.phone %}
-                            <a href="tel:{{ place.phone }}">{{ place.phone }}</a>
-                        {% else %}
-                            {% trans "Not specified" %}
-                        {% endif %}
-                    </li>
-                    <li><strong>{% trans "Work hours" %}:</strong> {{ place.work_hours|default:_("Not specified") }}</li>
-                </ul>
-                <div class="d-flex gap-2 flex-wrap mb-3">
-                    {% if google_maps_link %}
-                        <a class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener" href="{{ google_maps_link }}">
-                            <i class="bi bi-geo-alt me-1"></i>{% trans "Google Maps" %}
-                        </a>
-                    {% endif %}
-                    {% if yandex_maps_link %}
-                        <a class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener" href="{{ yandex_maps_link }}">
-                            <i class="bi bi-geo-alt me-1"></i>{% trans "Yandex Maps" %}
-                        </a>
-                    {% endif %}
-                </div>
-                <div class="alert alert-info small">
-                    {% trans "Comments section will be available soon." %}
-                </div>
+
+            <div class="space-y-3">
+                {% if google_maps_link %}
+                    <a class="block w-full px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all text-center" target="_blank" rel="noopener" href="{{ google_maps_link }}">
+                        <svg class="w-5 h-5 inline mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                        {% trans "Open in Google Maps" %}
+                    </a>
+                {% endif %}
+                {% if yandex_maps_link %}
+                    <a class="block w-full px-4 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-all text-center" target="_blank" rel="noopener" href="{{ yandex_maps_link }}">
+                        <svg class="w-5 h-5 inline mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                        {% trans "Open in Yandex Maps" %}
+                    </a>
+                {% endif %}
             </div>
         </div>
     </div>
 </div>
+
+<!-- Description Section -->
+{% if place.get_description %}
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-lg p-8 mb-12">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">{% trans "About" %}</h2>
+        <p class="text-gray-700 text-lg leading-relaxed">{{ place.get_description }}</p>
+    </div>
+{% endif %}
+
+<!-- Info Section -->
+<div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-100 p-8">
+    <p class="text-gray-700 text-center">
+        <svg class="w-6 h-6 text-blue-600 inline mr-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9 12a1 1 0 110-2 1 1 0 010 2z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+        {% trans "Comments section coming soon. We're working on it!" %}
+    </p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const carousel = document.getElementById('galleryCarousel');
+        const counter = document.querySelector('.carousel-counter');
+        
+        if (carousel && counter) {
+            // Update counter on slide change
+            carousel.addEventListener('slide.bs.carousel', function(e) {
+                counter.textContent = e.to + 1;
+            });
+        }
+    });
+</script>
 {% endblock %}
 
