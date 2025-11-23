@@ -1,379 +1,890 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Tourist Uz\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-19 00:00+0000\n"
-"PO-Revision-Date: 2025-11-19 00:00+0000\n"
+"POT-Creation-Date: 2025-11-23 19:32+0500\n"
+"PO-Revision-Date: 2025-11-23 12:00+0500\n"
+"Last-Translator: \n"
+"Language-Team: Uzbek\n"
 "Language: uz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "Menu"
-msgstr "Menyu"
-
-msgid "Home"
-msgstr "Bosh sahifa"
-
-msgid "Categories"
-msgstr "Kategoriyalar"
-
-msgid "Routes"
-msgstr "Marshrutlar"
-
-msgid "AI Roadmap"
-msgstr "AI reja"
-
-msgid "Popular categories"
-msgstr "Ommabop kategoriyalar"
-
-msgid "No categories yet"
-msgstr "Kategoriyalar hali qo'shilmagan"
-
-msgid "Language"
-msgstr "Til"
-
-msgid "Plan your trip in Uzbekistan"
-msgstr "O'zbekistonda sayohatingizni rejalang"
-
-msgid "Tourist Uz analytics"
-msgstr "Tourist Uz analitikasi"
-
-msgid "Places"
-msgstr "Joylar"
-
-msgid "Regions"
-msgstr "Hududlar"
-
-msgid "Districts"
-msgstr "Tumanlar"
-
-msgid "Today's visits"
-msgstr "Bugungi tashriflar"
-
-msgid "Latest places"
-msgstr "Yangi joylar"
-
-msgid "No places yet."
-msgstr "Joylar hali yo'q."
-
-msgid "Most viewed"
-msgstr "Eng ko'p ko'rilgan"
-
-msgid "views"
-msgstr "ko'rish"
-
-msgid "No data yet."
-msgstr "Ma'lumotlar mavjud emas."
-
-msgid "Popular route searches"
-msgstr "Mashhur yo'nalish izlashlar"
-
-msgid "No searches yet."
-msgstr "Hali izlanmagan."
-
-msgid "AI concierge roadmap"
-msgstr "AI yordamchi rejasi"
-
-msgid ""
-"We're building a multilingual AI assistant to help travelers plan routes, "
-"book tables and discover hidden gems."
-msgstr ""
-"Sayohatchilar yo'nalish tuzishi, stol band qilishi va qiziqarli joylarni "
-"topishi uchun ko'p tilli AI yordamchini yaratmoqdamiz."
-
-msgid "Phase 1"
-msgstr "1-bosqich"
-
-msgid "Chatbot with travel FAQ in UZ/RU/EN."
-msgstr "UZ/RU/EN tillarida sayohat FAQ chatbot."
-
-msgid "Phase 2"
-msgstr "2-bosqich"
-
-msgid "Voice guide for city walks and museum tours."
-msgstr "Shahar sayrlari va muzeylar uchun ovozli gid."
-
-msgid "Phase 3"
-msgstr "3-bosqich"
-
-msgid "Personal trip planner with AI-driven recommendations."
-msgstr "AI tavsiyalari bilan shaxsiy sayohat rejasi."
-
-msgid "Coming soon: beta testers will be invited via admin dashboard notifications."
-msgstr "Tez orada: beta test uchun takliflar admin panelida yuboriladi."
-
-msgid "From city"
-msgstr "Qayerdan"
-
-msgid "To city"
-msgstr "Qayerga"
-
-msgid "Search"
-msgstr "Qidirish"
-
-msgid "Stations & contacts"
-msgstr "Bekatlar va kontaktlar"
-
-msgid "Bus"
-msgstr "Avtobus"
-
-msgid "Train"
-msgstr "Poyezd"
-
-msgid "Local taxis"
-msgstr "Mahalliy taksilar"
-
-msgid "Timetable (sample)"
-msgstr "Jadval (namuna)"
-
-msgid "Transport"
-msgstr "Transport"
-
-msgid "Time"
-msgstr "Vaqt"
-
-msgid "Notes"
-msgstr "Izoh"
-
-msgid "Choose two cities to discover how to travel between them."
-msgstr "Shaharlar orasida qanday borishni ko'rish uchun ikkita shahar tanlang."
-
-msgid "Popular searches"
-msgstr "Mashhur qidiruvlar"
-
-msgid "Previous"
-msgstr "Oldingi"
-
-msgid "Next"
-msgstr "Keyingi"
-
-msgid "Address"
-msgstr "Manzil"
-
-msgid "Not specified"
-msgstr "Ko'rsatilmagan"
-
-msgid "Phone"
-msgstr "Telefon"
-
-msgid "Work hours"
-msgstr "Ish vaqti"
-
-msgid "Google Maps"
-msgstr "Google xaritalari"
-
-msgid "Yandex Maps"
-msgstr "Yandex xaritalari"
-
-msgid "Comments section will be available soon."
-msgstr "Izohlar bo'limi tez orada ishga tushadi."
-
-msgid "Filter by region or district to narrow down results."
-msgstr "Natijalarni aniqlashtirish uchun hudud yoki tuman bo'yicha filtrlang."
-
-msgid "Back to home"
-msgstr "Bosh sahifaga qaytish"
-
-msgid "Apply"
-msgstr "Qo'llash"
-
-msgid "Details"
-msgstr "Tafsilotlar"
-
-msgid "No places for this selection yet."
-msgstr "Bu tanlov bo'yicha joylar mavjud emas."
-
-msgid "Page"
-msgstr "Sahifa"
-
-msgid "Region"
-msgstr "Hudud"
-
-msgid "District"
-msgstr "Tuman"
-
-msgid "Filter"
-msgstr "Filtr"
-
-msgid "Top travel themes"
-msgstr "Eng mashhur mavzular"
-
-msgid "Categories will appear soon."
-msgstr "Kategoriyalar tez orada chiqadi."
-
-msgid "Recommended places"
-msgstr "Tavsiya etilgan joylar"
-
-msgid "results"
-msgstr "natija"
-
-msgid "Restaurants"
-msgstr "Restoranlar"
-
-msgid "View all"
-msgstr "Barchasini ko'rish"
-
-msgid "View details"
-msgstr "Batafsil ko'rish"
-
-msgid "No places yet. Add data from admin panel."
-msgstr "Hali joylar yo'q. Admin panelidan qo'shing."
-
+#: .\core\models.py:6
+msgid "Date"
+msgstr "Sana"
+
+#: .\core\models.py:7
+msgid "Visits"
+msgstr "Tashriflar"
+
+#: .\core\models.py:11
+msgid "Visit log"
+msgstr "Tashriflar jurnali"
+
+#: .\core\models.py:12
+msgid "Visit logs"
+msgstr "Tashriflar jurnallari"
+
+#: .\core\views.py:54
 msgid "Uzbekistan travel guide"
-msgstr "O'zbekiston bo'yicha gid"
+msgstr "O'zbekiston sayohat qo'llanmasi"
 
-msgid "Find restaurants, history, routes and essential services across Uzbekistan."
-msgstr "O'zbekiston bo'ylab restoranlar, tarixiy joylar, marshrutlar va xizmatlarni toping."
+#: .\core\views.py:56
+msgid ""
+"Find restaurants, history, routes and essential services across Uzbekistan."
+msgstr ""
+"O'zbekiston bo'ylab restoranlar, tarixiy joylar, marshrutlar va xizmatlarni "
+"toping."
 
-msgid "Qayerdan – Qayerga routes"
-msgstr "\"Qayerdan – Qayerga\" marshrutlari"
+#: .\core\views.py:70 .\templates\core\info_laws.html:4
+#: .\templates\core\info_laws.html:15
+msgid "Information & Laws"
+msgstr "Ma'lumot va Qonunlar"
 
-msgid "Intercity routes, stations and taxi contacts."
-msgstr "Shaharlararo yo'nalishlar, bekatlar va taksi kontaktlari."
+#: .\core\views.py:71
+msgid "Important information and legal guidance for travelers in Uzbekistan"
+msgstr ""
+"O'zbekistonga tashrif buyuruvchilar uchun muhim sayohat ma'lumotlari va "
+"huquqiy tavsiyalar"
 
-msgid "Transport tips between Uzbek cities."
-msgstr "O'zbekiston shaharlari orasida yurish bo'yicha maslahatlar."
-
-msgid "Visits last 7 days"
-msgstr "So'nggi 7 kun tashriflari"
-
+#: .\dashboard\views.py:12
 msgid "AI roadmap (coming soon)"
 msgstr "AI reja (tez orada)"
 
-msgid "Tourism Assistant"
-msgstr "Turizm yordamchisi"
+#: .\dashboard\views.py:13
+msgid "Upcoming AI concierge features for Tourist Uz."
+msgstr "UzmapAI uchun tez oradagi AI konsyerj funksiyalari"
 
-msgid "Ask me anything about tourism in Uzbekistan"
-msgstr "O'zbekistondagi turizm haqida menga savol bering"
-
-msgid "Hello! I'm your tourism assistant. Ask me about places to visit, travel tips, culture, food, or anything about Uzbekistan!"
-msgstr "Salom! Men sizning turizm yordamchingizman. Tashrif buyuradigan joylar, sayohat maslahatlari, madaniyat, ovqat yoki O'zbekiston haqida biron bir narsa haqida so'rang!"
-
-msgid "Ask a question about Uzbekistan tourism..."
-msgstr "O'zbekiston turizmi haqida savol bering..."
-
-msgid "Send"
-msgstr "Yuborish"
-
-msgid "Explore by Category"
-msgstr "Kategoriya bo'yicha qidirish"
-
-msgid "Discover amazing places, routes, and services across Uzbekistan"
-msgstr "O'zbekiston bo'ylab ajoyib joylar, marshrutlar va xizmatlarni toping"
-
-msgid "Services & Categories"
-msgstr "Xizmatlar va kategoriyalar"
-
-msgid "Discover Uzbekistan by themes and interests"
-msgstr "Mavzular va qiziqishlar bo'yicha O'zbekistoni kashf eting"
-
-msgid "All regions"
-msgstr "Barcha hududlar"
-
-msgid "All districts"
-msgstr "Barcha tumanlar"
-
-msgid "Apply Filters"
-msgstr "Filtrlarni qo'llash"
-
-msgid "Services"
-msgstr "Xizmatlar"
-
-msgid "place"
-msgstr "joy"
-
-msgid "Discover Uzbekistan"
-msgstr "O'zbekistoni kashf eting"
-
-msgid "Explore amazing places, local services, and travel routes across Uzbekistan. Your perfect trip starts here."
-msgstr "O'zbekiston bo'ylab ajoyib joylar, mahalliy xizmatlar va sayohat marshrutlarini qidirish. Sizning mukammal sayohatingiz bu yerdan boshlanadi."
-
-msgid "Explore Services"
-msgstr "Xizmatlarni qidirish"
-
-msgid "View Routes"
-msgstr "Marshrutlarni ko'rish"
-
-msgid "Filter Services"
-msgstr "Xizmatlarni filtrlash"
-
-msgid "Browse by Category"
-msgstr "Kategoriya bo'yicha qidirish"
-
-msgid "Find services by type and interests"
-msgstr "Turi va qiziqishlar bo'yicha xizmatlarni toping"
-
-msgid "All Services"
-msgstr "Barcha xizmatlar"
-
-msgid "Explore every service and place in Uzbekistan. Find what you need for your perfect trip."
-msgstr "O'zbekistondagi har bir xizmat va joyni qidirish. Sizning mukammal sayohatiniz uchun kerakli narsani toping."
-
-msgid "Learn more"
-msgstr "Ko'proq ma'lumot"
-
-msgid "Featured Places"
-msgstr "Tanlangan joylar"
-
-msgid "Hand-picked favorites from our community"
-msgstr "Bizning jamiyatdan qo'lda tanlangan sevimlilar"
-
-msgid "No places available yet."
-msgstr "Joylar hali mavjud emas."
-
-msgid "Please add data from the admin panel."
-msgstr "Iltimos, admin panelidan ma'lumot qo'shing."
-
-msgid "Back to Services"
-msgstr "Xizmatlar sahifasiga qaytish"
-
-msgid "AI Chat Assistant"
-msgstr "AI Chat yordamchisi"
-
-msgid "We're building an intelligent travel assistant to help you discover amazing places in Uzbekistan. Coming very soon!"
-msgstr "O'zbekistonda ajoyib joylarni kashf qilishga yordam berish uchun aqlli sayohat yordamchisini yaratmoqdamiz. Tez orada!"
-
-msgid "🚀 Under Construction"
-msgstr "🚀 Tayyorlanmoqda"
-
-msgid "Smart Search"
-msgstr "Aqlli qidirish"
-
-msgid "Ask questions about places, services, and get instant recommendations."
-msgstr "Joylar, xizmatlar haqida savol bering va darhol tavsiyalar oling."
-
-msgid "Personalized Recommendations"
-msgstr "Shaxsiy tavsiyalar"
-
-msgid "Get tailored suggestions based on your preferences and interests."
-msgstr "O'zingizning afzalliklaringiz va qiziqishlariningiz asosida moslashtirilgan tavsiyalar oling."
-
-msgid "Local Insights"
-msgstr "Mahalliy tushunchalar"
-
-msgid "Discover hidden gems and local favorites across Uzbekistan."
-msgstr "O'zbekiston bo'ylab yashirin gavhayrlar va mahalliy sevimlilarni kashf eting."
-
-msgid "Multi-Language Support"
-msgstr "Ko'p tilni qo'llab-quvvatlash"
-
-msgid "Chat in Uzbek, Russian, or English for comfortable communication."
-msgstr "Qulaylik uchun o'zbek, rus yoki ingliz tilida suhbat qiling."
-
-msgid "Be the First to Try It!"
-msgstr "Birinchi bo'lib uni sinab ko'ring!"
-
-msgid "Check back soon or visit the Services page to explore manually."
-msgstr "Tez orada qaytib bering yoki Xizmatlar sahifasini tashrif buyuring."
-
-msgid "Explore Services Now"
-msgstr "Xizmatlarni hozir qidirish"
-
+#: .\dashboard\views.py:25 .\templates\base.html:545
+#: .\templates\dashboard\ai_chat.html:132
 msgid "AI Chat"
 msgstr "AI Chat"
 
+#: .\dashboard\views.py:26
 msgid "Ask the assistant. DB results are shown as cards."
-msgstr "Yordamchiga savol bering. DB natijalar kartochka sifatida ko'rsatiladi."
+msgstr ""
+"Yordamchiga savol bering. DB natijalar kartochka sifatida ko'rsatiladi."
 
+#: .\places\admin.py:29 .\places\admin.py:52 .\tourist_uz\settings.py:127
+msgid "Uzbek"
+msgstr "O'zbek"
+
+#: .\places\admin.py:32 .\places\admin.py:55 .\tourist_uz\settings.py:126
+msgid "Russian"
+msgstr "Rus"
+
+#: .\places\admin.py:35 .\places\admin.py:58 .\tourist_uz\settings.py:125
+msgid "English"
+msgstr "Ingliz"
+
+#: .\places\admin.py:38 .\places\admin.py:61
+msgid "General"
+msgstr "Umumiy"
+
+#: .\places\admin.py:64
+msgid "Social Links"
+msgstr "Ijtimoiy havolalar"
+
+#: .\places\admin.py:66
+msgid "Add social media links (Instagram, Telegram, Facebook)"
+msgstr ""
+"Ijtimoiy tarmoqlarga havolalarni qo'shing (Instagram, Telegram, Facebook)"
+
+#: .\places\admin.py:68
+msgid "Gallery"
+msgstr "Galereya"
+
+#: .\places\admin.py:70
+msgid "Upload up to 3 additional images for the gallery (optional)"
+msgstr "Galereya uchun qo'shimcha 3 ta rasmgacha yuklang (ixtiyoriy)"
+
+#: .\places\admin.py:72
+msgid "Statistics"
+msgstr "Statistika"
+
+#: .\places\forms.py:12 .\templates\core\home.html:20
+msgid "All regions"
+msgstr "Barcha hududlar"
+
+#: .\places\forms.py:21 .\templates\core\home.html:32
+#: .\templates\core\home.html:298
+msgid "All districts"
+msgstr "Barcha tumanlar"
+
+#: .\places\models.py:7
+msgid "Region name"
+msgstr "Hudud nomi"
+
+#: .\places\models.py:11 .\templates\core\home.html:17
+#: .\templates\places\category_detail.html:48
+msgid "Region"
+msgstr "Hudud"
+
+#: .\places\models.py:12 .\templates\admin\custom_index.html:46
+msgid "Regions"
+msgstr "Hududlar"
+
+#: .\places\models.py:26
+msgid "District name"
+msgstr "Tuman nomi"
+
+#: .\places\models.py:30 .\templates\core\home.html:29
+#: .\templates\places\category_detail.html:55
+msgid "District"
+msgstr "Tuman"
+
+#: .\places\models.py:31 .\templates\admin\custom_index.html:50
+msgid "Districts"
+msgstr "Tumanlar"
+
+#: .\places\models.py:45
+msgid "Category name (Uzbek)"
+msgstr "Kategoriya nomi (o'zbekcha)"
+
+#: .\places\models.py:46
+msgid "Category name (Russian)"
+msgstr "Kategoriya nomi (ruscha)"
+
+#: .\places\models.py:47
+msgid "Category name (English)"
+msgstr "Kategoriya nomi (inglizcha)"
+
+#: .\places\models.py:49
+msgid "Icon class (Font Awesome)"
+msgstr "Piktogramma sinfi (Font Awesome)"
+
+#: .\places\models.py:50
+msgid "Category image"
+msgstr "Kategoriya rasmi"
+
+#: .\places\models.py:51 .\places\models.py:122
+msgid "Description (Uzbek)"
+msgstr "Tavsif (o'zbekcha)"
+
+#: .\places\models.py:52 .\places\models.py:123
+msgid "Description (Russian)"
+msgstr "Tavsif (ruscha)"
+
+#: .\places\models.py:53 .\places\models.py:124
+msgid "Description (English)"
+msgstr "Tavsif (inglizcha)"
+
+#: .\places\models.py:56
+msgid "Category name (legacy)"
+msgstr "Kategoriya nomi (eski)"
+
+#: .\places\models.py:57 .\places\models.py:131
+msgid "Description (legacy)"
+msgstr "Tavsif (eski)"
+
+#: .\places\models.py:60
+msgid "Category"
+msgstr "Kategoriya"
+
+#: .\places\models.py:61 .\templates\admin\custom_index.html:54
+#: .\templates\base.html:527
+msgid "Categories"
+msgstr "Kategoriyalar"
+
+#: .\places\models.py:119
+msgid "Place name (Uzbek)"
+msgstr "Joy nomi (o'zbekcha)"
+
+#: .\places\models.py:120
+msgid "Place name (Russian)"
+msgstr "Joy nomi (ruscha)"
+
+#: .\places\models.py:121
+msgid "Place name (English)"
+msgstr "Joy nomi (inglizcha)"
+
+#: .\places\models.py:125
+msgid "Address (Uzbek)"
+msgstr "Manzil (o'zbekcha)"
+
+#: .\places\models.py:126
+msgid "Address (Russian)"
+msgstr "Manzil (ruscha)"
+
+#: .\places\models.py:127
+msgid "Address (English)"
+msgstr "Manzil (inglizcha)"
+
+#: .\places\models.py:130
+msgid "Place name (legacy)"
+msgstr "Joy nomi (eski)"
+
+#: .\places\models.py:132
+msgid "Address (legacy)"
+msgstr "Manzil (eski)"
+
+#: .\places\models.py:133
+msgid "Contact phone"
+msgstr "Aloqa telefoni"
+
+#: .\places\models.py:134
+msgid "Work hours"
+msgstr "Ish vaqti"
+
+#: .\places\models.py:135
+msgid "Google Maps link"
+msgstr "Google Xaritalar havolasi"
+
+#: .\places\models.py:136
+msgid "Yandex Maps link"
+msgstr "Yandex Xaritalar havolasi"
+
+#: .\places\models.py:137
+msgid "Telegram link"
+msgstr "Telegram havolasi"
+
+#: .\places\models.py:138
+msgid "Instagram link"
+msgstr "Instagram havolasi"
+
+#: .\places\models.py:139
+msgid "Facebook link"
+msgstr "Facebook havolasi"
+
+#: .\places\models.py:141
+msgid "Gallery image 1"
+msgstr "Galereya rasmi 1"
+
+#: .\places\models.py:142
+msgid "Gallery image 2"
+msgstr "Galereya rasmi 2"
+
+#: .\places\models.py:143
+msgid "Gallery image 3"
+msgstr "Galereya rasmi 3"
+
+#: .\places\models.py:149
+msgid "Place"
+msgstr "Joy"
+
+#: .\places\models.py:150 .\templates\admin\custom_index.html:42
+msgid "Places"
+msgstr "Joylar"
+
+#: .\places\views.py:40
+msgid "Services"
+msgstr "Xizmatlar"
+
+#: .\places\views.py:41
+msgid "Discover services across Uzbekistan."
+msgstr "O'zbekiston bo'ylab xizmatlarni kashf eting."
+
+#: .\routes\models.py:6 .\templates\routes\routes.html:18
+msgid "From city"
+msgstr "Qaysi shahardan"
+
+#: .\routes\models.py:7 .\templates\routes\routes.html:24
+msgid "To city"
+msgstr "Qaysi shaharga"
+
+#: .\routes\models.py:13
+msgid "Route query"
+msgstr "Marshrut so'rovi"
+
+#: .\routes\models.py:14
+msgid "Route queries"
+msgstr "Marshrut so'rovlari"
+
+#: .\routes\views.py:25
+msgid "Central bus station"
+msgstr "Markaziy avtobuslar bekatı"
+
+#: .\routes\views.py:29
+msgid "Trains depart twice daily."
+msgstr "Poezdlar kuniga ikki marta jo'nab ketadi."
+
+#: .\routes\views.py:32
+msgid "Local taxi dispatch"
+msgstr "Mahalliy taksi dispetcheri"
+
+#: .\routes\views.py:35
+msgid "Every 2 hours"
+msgstr "Har 2 saatda"
+
+#: .\routes\views.py:36
+msgid "Standard service"
+msgstr "Standart xizmat"
+
+#: .\routes\views.py:49 .\routes\views.py:60
+msgid "Qayerdan – Qayerga routes"
+msgstr "Qayerdan – Qayerga marshrutlari"
+
+#: .\routes\views.py:50
+msgid "Intercity routes, stations and taxi contacts."
+msgstr "Shaharlar orasidagi marshrutlar, bekatlar va taksi aloqalari."
+
+#: .\routes\views.py:64
+msgid "Transport tips between Uzbek cities."
+msgstr "O'zbek shaharlari orasidagi transporti bo'yicha maslahatlar."
+
+#: .\templates\admin\custom_index.html:39
+msgid "Tourist Uz analytics"
+msgstr "UzmapAI analitikasi"
+
+#: .\templates\admin\custom_index.html:58
+msgid "Today's visits"
+msgstr "Bugungi tashriflar"
+
+#: .\templates\admin\custom_index.html:68
+msgid "Latest places"
+msgstr "So'nggi qo'shilganlar"
+
+#: .\templates\admin\custom_index.html:73
+msgid "No places yet."
+msgstr "Joylar hali qo'shilmagan."
+
+#: .\templates\admin\custom_index.html:78
+msgid "Most viewed"
+msgstr "Ko'p ko'rilganlar"
+
+#: .\templates\admin\custom_index.html:81
+msgid "views"
+msgstr "ko'rinish"
+
+#: .\templates\admin\custom_index.html:83
+msgid "No data yet."
+msgstr "Hali ma'lumot yo'q."
+
+#: .\templates\admin\custom_index.html:88
+msgid "Popular route searches"
+msgstr "Mashhur marshrut qidiruvi"
+
+#: .\templates\admin\custom_index.html:93
+msgid "No searches yet."
+msgstr "Hali qidiruv yo'q."
+
+#: .\templates\admin\custom_index.html:114
+msgid "Visits last 7 days"
+msgstr "Oxirgi 7 kunning tashriflar"
+
+#: .\templates\base.html:481
+msgid "Language"
+msgstr "Til"
+
+#: .\templates\base.html:519
+msgid "Home"
+msgstr "Bosh sahifa"
+
+#: .\templates\base.html:535
+#, fuzzy
+#| msgid "Route queries"
+msgid "Routes"
+msgstr "Marshrut so'rovlari"
+
+#: .\templates\base.html:548
+msgid "Soon"
+msgstr "Tez orada"
+
+#: .\templates\base.html:556
+msgid "Info & Laws"
+msgstr "Ma'lumot va Qonunlar"
+
+#: .\templates\core\home.html:11
+msgid "Filter Services"
+msgstr "Xizmatlarni filtrirlashtir"
+
+#: .\templates\core\home.html:41
+msgid "Apply Filters"
+msgstr "Filtrlarni qo'llash"
+
+#: .\templates\core\home.html:54
+msgid "Browse by Category"
+msgstr "Kategoriya bo'yicha ko'ring"
+
+#: .\templates\core\home.html:57
+msgid "Find services by type and interests"
+msgstr "Turi va qiziqlantirgan bo'yicha xizmatlarni toping"
+
+#: .\templates\core\home.html:74 .\templates\core\home.html:188
+msgid "places"
+msgstr "joylar"
+
+#: .\templates\core\home.html:91
+msgid "Explore Services"
+msgstr "Xizmatlarni o'rganish"
+
+#: .\templates\core\home.html:94
+msgid "Discover the best places and services in Uzbekistan"
+msgstr "O'zbekistondagi eng yaxshi joylar va xizmatlarni kashf eting"
+
+#: .\templates\core\home.html:162 .\templates\core\home.html:261
+#: .\templates\places\category_detail.html:122
+msgid "View details"
+msgstr "Batafsil ko'ring"
+
+#: .\templates\core\home.html:180
+msgid "Featured Places"
+msgstr "Tanlangan joylar"
+
+#: .\templates\core\home.html:184
+msgid "Hand-picked favorites from our community"
+msgstr "Bizning hamjamiyat tomonidan tanlangan sevimli joylar"
+
+#: .\templates\core\home.html:193
+msgid "View all"
+msgstr "Hammasini ko'ring"
+
+#: .\templates\core\home.html:272
+msgid "No places available yet."
+msgstr "Hali joylar mavjud emas."
+
+#: .\templates\core\home.html:273
+msgid "Please add data from the admin panel."
+msgstr "Iltimos, admin panelidan ma'lumot qo'shing."
+
+#: .\templates\core\info_laws.html:20
+msgid ""
+"Essential travel information and legal guidance for visitors to Uzbekistan"
+msgstr ""
+"O'zbekistonga tashrif buyuruvchilar uchun zarur sayohat ma'lumotlari va "
+"huquqiy tavsiyalar"
+
+#: .\templates\core\info_laws.html:37
+msgid "Visa & Entry Requirements"
+msgstr "Viza va kirish talablar"
+
+#: .\templates\core\info_laws.html:40
+msgid ""
+"Most foreign nationals can enter Uzbekistan visa-free for up to 30 days. "
+"Check current regulations with your nearest embassy or consulate before "
+"traveling."
+msgstr ""
+"Ko'pchilik xorijiy fuqarolar O'zbekistonga vizsiz 30 kunigacha o'tishi "
+"mumkin. Sayohatdan oldin eng yaqin elchixona yoki konsulatdan hozirgi "
+"qoidalarni tekshirib oling."
+
+#: .\templates\core\info_laws.html:45
+msgid "Valid passport required (6+ months validity)"
+msgstr "Haqiqiy pasport talab etiladi (6+ oylik amal qilish muddati)"
+
+#: .\templates\core\info_laws.html:49
+msgid "Check visa-free entry policy for your country"
+msgstr "O'z mamlakatiniz uchun vizsiz kirish siyosatini tekshirib oling"
+
+#: .\templates\core\info_laws.html:53
+msgid "Register with authorities if staying longer"
+msgstr "Uzoq qolamingiz bo'lsa, hokimiyat bilan ro'yxatdan o'ting"
+
+#: .\templates\core\info_laws.html:71
+msgid "Currency & Money"
+msgstr "Valyuta va Pul"
+
+#: .\templates\core\info_laws.html:74
+msgid ""
+"The official currency is the Uzbek Som (UZS). ATMs are widely available in "
+"cities."
+msgstr ""
+"Rasmiy valyuta O'zbekiston som'i (UZS). Bankomat shaxarlarda keng tarqalgan."
+
+#: .\templates\core\info_laws.html:79
+msgid "Exchange rates vary; check current rates"
+msgstr "Obmen kurslari o'zgaradi; hozirgi kursni tekshirib oling"
+
+#: .\templates\core\info_laws.html:83
+msgid "Credit cards accepted in major establishments"
+msgstr "Kreditka katta muassasalarda qabul qilinadi"
+
+#: .\templates\core\info_laws.html:87
+msgid "Carry some cash for local transport and markets"
+msgstr "Mahalliy transport va bozorlar uchun biroz naqd pul olib yuring"
+
+#: .\templates\core\info_laws.html:105
+msgid "Safety & Security"
+msgstr "Xavfsizlik"
+
+#: .\templates\core\info_laws.html:108
+msgid ""
+"Uzbekistan is generally safe for travelers. Exercise normal precautions as "
+"in any travel destination."
+msgstr ""
+"O'zbekiston sayohatchilar uchun umuman xavfsiz. Har qanday sayohat "
+"maqsadidagidek oddiy ehtiyotkorlikni ko'rsating."
+
+#: .\templates\core\info_laws.html:113
+msgid "Avoid displaying valuable items"
+msgstr "Qimmatli narsalarni ko'rsatishdan saqlaning"
+
+#: .\templates\core\info_laws.html:117
+msgid "Use registered taxis or ride-sharing apps"
+msgstr ""
+"Ro'yxatdan o'tgan taksi yoki mashinani baham foydalanish ilovalarini "
+"ishlating"
+
+#: .\templates\core\info_laws.html:121
+msgid "Keep copies of important documents"
+msgstr "Muhim hujjatlarning nusxalarini saqlang"
+
+#: .\templates\core\info_laws.html:139
+msgid "Health & Medical"
+msgstr "Sog'lik va Tibbiyot"
+
+#: .\templates\core\info_laws.html:142
+msgid ""
+"Healthcare facilities vary by region. Carry travel insurance and necessary "
+"medications."
+msgstr ""
+"Sog'liqni saqlash muassasalari mintaqaga qarab farq qiladi. Sayohat "
+"sug'urtasi va zarur dori-darmonlarni olib yuring."
+
+#: .\templates\core\info_laws.html:147
+msgid "Get travel insurance before arriving"
+msgstr "Kelishdan oldin sayohat sug'urtasini oling"
+
+#: .\templates\core\info_laws.html:151
+msgid "Check vaccination requirements"
+msgstr "Emlash talablarini tekshirib oling"
+
+#: .\templates\core\info_laws.html:155
+msgid "Bring prescription medications in original containers"
+msgstr "Retsept bo'yicha dorini asl qutisida olib yuring"
+
+#: .\templates\core\info_laws.html:173
+msgid "Culture & Etiquette"
+msgstr "Madaniyat va Adab"
+
+#: .\templates\core\info_laws.html:176
+msgid ""
+"Uzbeks are known for their hospitality. Respect local customs and traditions."
+msgstr ""
+"O'zbeklar mehmondoshliklari bilan mashhu. Mahalliy urf-odatlari va "
+"an'analarni hurmat qiling."
+
+#: .\templates\core\info_laws.html:181
+msgid "Remove shoes when entering homes"
+msgstr "Uyga kirishda tuflilarni olib tashlang"
+
+#: .\templates\core\info_laws.html:185
+msgid "Dress modestly, especially in religious sites"
+msgstr "Kamtarona kiyinin, ayniqsa diniy joylarda"
+
+#: .\templates\core\info_laws.html:189
+msgid "Accept tea when offered as a sign of hospitality"
+msgstr "Mehmondoshliq belgisi sifatida taklif qilingan choyni qabul qiling"
+
+#: .\templates\core\info_laws.html:205
+msgid "Emergency Contacts"
+msgstr "Favqulodda Aloqalar"
+
+#: .\templates\core\info_laws.html:212
+msgid "Emergency"
+msgstr "Favqulodda"
+
+#: .\templates\core\info_laws.html:215
+msgid "Police, Ambulance, Fire"
+msgstr "Politsiya, Ambulans, O'chiruvchi"
+
+#: .\templates\core\info_laws.html:220
+msgid "Tourist Helpline"
+msgstr "Sayohatchi Ijtimoiy Liniyasi"
+
+#: .\templates\core\info_laws.html:223
+msgid "24/7 Support"
+msgstr "24/7 Qo'llab-quvvatlash"
+
+#: .\templates\core\info_laws.html:228
+msgid "Medical Emergency"
+msgstr "Tibbiy Favqulodda"
+
+#: .\templates\core\info_laws.html:231
+msgid "Ambulance Service"
+msgstr "Ambulans Xizmati"
+
+#: .\templates\core\info_laws.html:243
+msgid "Time Zone"
+msgstr "Vaqt Mintaqasi"
+
+#: .\templates\core\info_laws.html:250
+msgid "Languages"
+msgstr "Tillar"
+
+#: .\templates\core\info_laws.html:252
+msgid "Uzbek (official), Russian, English in tourist areas"
+msgstr "O'zbek (rasmiy), Rus, Ingliz sayohat joylarida"
+
+#: .\templates\core\info_laws.html:257
+msgid "Electricity"
+msgstr "Elektrichestvo"
+
+#: .\templates\core\info_laws.html:268
+msgid "Important Disclaimer"
+msgstr "Muhim Mas'ul Chiqarish"
+
+#: .\templates\core\info_laws.html:270
+msgid ""
+"This information is provided for general guidance. Always verify current "
+"regulations with official sources before traveling. UzmapAI is not "
+"responsible for any changes in laws or regulations."
+msgstr ""
+"Bu ma'lumot umumiy yo'naltirish uchun berilgan. Sayohatdan oldin hozirgi "
+"qoidalarni har doim rasmiy manbalardan tekshirib oling. UzmapAI qonunlar "
+"yoki qoidalardagi o'zgarishlarga javobgar emas."
+
+#: .\templates\dashboard\ai_chat.html:133
+msgid "Ask about places & tips"
+msgstr "Joylar va maslahatlar haqida so'rashtir"
+
+#: .\templates\dashboard\ai_chat.html:137
+msgid "New Chat"
+msgstr "Yangi Chat"
+
+#: .\templates\dashboard\ai_chat.html:156
+msgid "Ask about places..."
+msgstr "Joylar haqida so'rashtir..."
+
+#: .\templates\dashboard\ai_roadmap.html:6
+msgid "Roadmap removed"
+msgstr ""
+
+#: .\templates\dashboard\ai_roadmap.html:7
+msgid "This page has been retired."
+msgstr ""
+
+#: .\templates\places\categories.html:12
+msgid "All Services"
+msgstr "Barcha Xizmatlar"
+
+#: .\templates\places\categories.html:15
+msgid ""
+"Explore every service and place in Uzbekistan. Find what you need for your "
+"perfect trip."
+msgstr ""
+"O'zbekistondagi har bir xizmat va joyni o'rganib chiqing. O'zingizning "
+"mukammal sayohatingiz uchun kerakli narsani toping."
+
+#: .\templates\places\categories.html:69
+msgid "Not specified"
+msgstr "Belgilanmagan"
+
+#: .\templates\places\categories.html:71
+msgid "Learn more"
+msgstr "Batafsil bilib oling"
+
+#: .\templates\places\categories.html:81
+msgid "No services configured yet."
+msgstr "Hali xizmatlar sozlanmagan."
+
+#: .\templates\places\categories.html:82
+msgid "Services will appear here when added from the admin panel."
+msgstr "Xizmatlar admin panelidan qo'shilsa, bu yerda paydo bo'ladi."
+
+#: .\templates\places\category_detail.html:20
+msgid "Filter by region or district to narrow down results."
+msgstr ""
+"Natijalarni toraytirish uchun hudud yoki tuman bo'yicha filtrirlashtir."
+
+#: .\templates\places\category_detail.html:29
+msgid "Back to home"
+msgstr "Bosh sahifaga qaytish"
+
+#: .\templates\places\category_detail.html:40
+msgid "Filter"
+msgstr "Filtr"
+
+#: .\templates\places\category_detail.html:65
+msgid "Apply"
+msgstr "Qo'llash"
+
+#: .\templates\places\category_detail.html:138
+msgid "Previous"
+msgstr "Oldingi"
+
+#: .\templates\places\category_detail.html:142
+msgid "Page"
+msgstr "Sahifa"
+
+#: .\templates\places\category_detail.html:149
+msgid "Next"
+msgstr "Keyingi"
+
+#: .\templates\places\category_detail.html:156
+msgid "No places for this selection yet."
+msgstr "Bu tanlash uchun joylar yo'q."
+
+#: .\templates\places\place_detail.html:8
+msgid "Back to Services"
+msgstr "Xizmatlariga qaytish"
+
+#: .\templates\places\place_detail.html:101
+msgid "Address"
+msgstr "Manzil"
+
+#: .\templates\places\place_detail.html:113
+msgid "Phone"
+msgstr "Telefon"
+
+#: .\templates\places\place_detail.html:125
+msgid "Work Hours"
+msgstr "Ish Vaqti"
+
+#: .\templates\places\place_detail.html:136
+msgid "Open in Google Maps"
+msgstr "Google Xaritada ochish"
+
+#: .\templates\places\place_detail.html:142
+msgid "Open in Yandex Maps"
+msgstr "Yandex Xaritada ochish"
+
+#: .\templates\places\place_detail.html:150
+msgid "Follow Us"
+msgstr "Bizni Kuzatish"
+
+#: .\templates\places\place_detail.html:181
+msgid "About"
+msgstr "Haqida"
+
+#: .\templates\places\place_detail.html:191
+msgid "Comments section coming soon. We're working on it!"
+msgstr "Sharh bo'limi tez orada keladi. Biz bu ustida ishlamoqdamiz!"
+
+#: .\templates\routes\routes.html:7
+msgid "Qayerdan – Qayerga"
+msgstr "Qayerdan – Qayerga"
+
+#: .\templates\routes\routes.html:8
+msgid "Find transportation options between cities in Uzbekistan"
+msgstr "O'zbek shaharlari orasidagi transport variantlarini toping"
+
+#: .\templates\routes\routes.html:33
+msgid "Search"
+msgstr "Qidiruv"
+
+#: .\templates\routes\routes.html:55
+msgid "Bus"
+msgstr "Avtobuslar"
+
+#: .\templates\routes\routes.html:59
+msgid "Station"
+msgstr "Bekat"
+
+#: .\templates\routes\routes.html:67
+msgid "Call"
+msgstr "Chaqirish"
+
+#: .\templates\routes\routes.html:77
+msgid "Train"
+msgstr "Poyezd"
+
+#: .\templates\routes\routes.html:81
+msgid "Railway Station"
+msgstr "Temir Yo'l Bekatı"
+
+#: .\templates\routes\routes.html:85
+msgid "Check official schedule"
+msgstr "Rasmiy jadvalini tekshirib oling"
+
+#: .\templates\routes\routes.html:95
+msgid "Taxi"
+msgstr "Taksi"
+
+#: .\templates\routes\routes.html:99
+msgid "Local Taxi Services"
+msgstr "Mahalliy Taksi Xizmatlari"
+
+#: .\templates\routes\routes.html:117
+msgid "Sample Schedule"
+msgstr "Namuna Jadval"
+
+#: .\templates\routes\routes.html:123
+msgid "Transport"
+msgstr "Transport"
+
+#: .\templates\routes\routes.html:126
+msgid "Departure Time"
+msgstr "Ketish Vaqti"
+
+#: .\templates\routes\routes.html:129
+msgid "Frequency"
+msgstr "Chastota"
+
+#: .\templates\routes\routes.html:151
+msgid ""
+"Note: Times are examples. Please verify with official operators for actual "
+"schedules."
+msgstr ""
+"Eslatma: Vaqtlar misoldir. Haqiqiy jadvallar uchun rasmiy operatorlarga "
+"tasdiqlang."
+
+#: .\templates\routes\routes.html:158
+msgid "Choose two cities to discover transportation options."
+msgstr "Transport variantlarini kashf etish uchun ikkita shaharni tanlang."
+
+#: .\templates\routes\routes.html:165
+msgid "Popular Routes"
+msgstr "Mashhur Marshrutlar"
+
+#: .\templates\routes\routes.html:180
+msgid "searches"
+msgstr "qidiruv"
+
+#: .\templates\routes\routes.html:185
+msgid "No popular routes yet."
+msgstr "Hali mashhur marshrutlar yo'q."
+
+#: .\templates\routes\routes.html:198
+msgid "Book in Advance"
+msgstr "Oldindan Bronirovanish Qiling"
+
+#: .\templates\routes\routes.html:201
+msgid ""
+"Purchase bus and train tickets ahead of time, especially during peak travel "
+"season."
+msgstr ""
+"Avtobusning va poyezdning chiptalarini oldindan sotib oling, ayniqsa sayohat "
+"faslida."
+
+#: .\templates\routes\routes.html:210
+msgid "Verify Services"
+msgstr "Xizmatlarni Tekshirib Oling"
+
+#: .\templates\routes\routes.html:213
+msgid ""
+"Contact stations directly to confirm schedules and current availability."
+msgstr ""
+"Jadvallarni va hozirgi mavjudlikni tasdiqlash uchun bekatlar bilan "
+"to'g'ridan-to'g'ri bog'lanish."
+
+#: .\templates\routes\routes.html:222
+msgid "Travel Tips"
+msgstr "Sayohat Maslahatlar"
+
+#: .\templates\routes\routes.html:225
+msgid "Arrive early, bring valid ID, and keep receipts for all bookings."
+msgstr ""
+"Vaqtida yetib boring, haqiqiy shaxsiy hujjat olib yuring va barcha "
+"bronirovanishlarning kvitansiyalarini saqlang."
+
+#~ msgid "Toggle menu"
+#~ msgstr "Menyuni almashtir"
+
+#~ msgid "Failed to load districts"
+#~ msgstr "Tumanlarni yuklab olish muvaffaq bo'lmadi"
+
+#~ msgid "Add to favorites"
+#~ msgstr "Sevimlilariga qo'shish"
+
+#~ msgid "Close chat"
+#~ msgstr "Chatni yopish"
+
+#~ msgid "Send"
+#~ msgstr "Jo'natish"
+
+#~ msgid "Start a new chat? This will clear the current conversation."
+#~ msgstr "Yangi chat boshlamoqchisiz? Bu hozirgi suhbatni o'chirib tashlaydi."
+
+#~ msgid "Telegram"
+#~ msgstr "Telegram"
+
+#~ msgid "Instagram"
+#~ msgstr "Instagram"
+
+#~ msgid "Facebook"
+#~ msgstr "Facebook"

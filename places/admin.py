@@ -61,6 +61,10 @@ class PlaceAdmin(ModelAdmin):
         (_("General"), {
             "fields": ("category", "region", "district", "phone", "work_hours", "google_maps_link", "yandex_maps_link", "main_image")
         }),
+        (_("Social Links"), {
+            "fields": ("telegram_link", "instagram_link", "facebook_link"),
+            "description": _("Add social media links (Instagram, Telegram, Facebook)")
+        }),
         (_("Gallery"), {
             "fields": ("gallery_image_1", "gallery_image_2", "gallery_image_3"),
             "description": _("Upload up to 3 additional images for the gallery (optional)")

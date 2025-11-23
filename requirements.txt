@@ -1,5 +1,5 @@
-annotated-types==0.7.0
 asgiref==3.11.0
+annotated-types==0.7.0
 cachetools==6.2.2
 certifi==2025.11.12
 charset-normalizer==3.4.4
@@ -18,8 +18,8 @@ grpcio==1.76.0
 grpcio-status==1.71.2
 httplib2==0.31.0
 idna==3.11
-pillow==10.4.0
 polib==1.2.0
+pillow==10.4.0
 proto-plus==1.26.1
 protobuf==5.29.5
 pyasn1==0.6.1

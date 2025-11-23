@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Information & Laws" %} | UzmapAI{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-8 info-page bg-gray-50 dark:bg-gray-900">
+
+    <div class="mb-12 text-center">
+        <div class="inline-flex items-center justify-center gap-4 mb-4">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-2xl border-4 border-white dark:border-slate-800">
+                <i class="fas fa-flag text-white text-2xl"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-green-500 to-blue-600 bg-clip-text text-transparent">
+                {% trans "Information & Laws" %}
+            </h1>
+        </div>
+        <p class="text-lg text-gray-700 dark:text-white max-w-2xl mx-auto font-semibold flex items-center justify-center gap-2">
+            <i class="fas fa-info-circle text-blue-600 dark:text-blue-400"></i>
+            {% trans "Essential travel information and legal guidance for visitors to Uzbekistan" %}
+        </p>
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <section class="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-blue-100 dark:border-gray-700 p-6 hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-200 dark:bg-blue-900/20 rounded-full -mr-16 -mt-16 opacity-20 group-hover:opacity-30 transition-opacity"></div>
+            <div class="relative flex items-start gap-4">
+                <div class="flex-shrink-0">
+                    <div class="flex items-center justify-center h-14 w-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-passport text-xl"></i>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                        {% trans "Visa & Entry Requirements" %}
+                    </h2>
+                    <p class="text-gray-600 dark:text-white mb-4 text-sm leading-relaxed">
+                        {% trans "Most foreign nationals can enter Uzbekistan visa-free for up to 30 days. Check current regulations with your nearest embassy or consulate before traveling." %}
+                    </p>
+                    <ul class="space-y-2.5 text-gray-700 dark:text-white">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 dark:text-blue-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Valid passport required (6+ months validity)" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 dark:text-blue-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Check visa-free entry policy for your country" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 dark:text-blue-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Register with authorities if staying longer" %}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Currency & Money -->
+        <section class="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-green-100 dark:border-gray-700 p-6 hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-green-200 dark:bg-green-900/20 rounded-full -mr-16 -mt-16 opacity-20 group-hover:opacity-30 transition-opacity"></div>
+            <div class="relative flex items-start gap-4">
+                <div class="flex-shrink-0">
+                    <div class="flex items-center justify-center h-14 w-14 rounded-xl bg-gradient-to-br from-green-500 to-green-600 text-white shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-money-bill-wave text-xl"></i>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                        {% trans "Currency & Money" %}
+                    </h2>
+                    <p class="text-gray-600 dark:text-white mb-4 text-sm leading-relaxed">
+                        {% trans "The official currency is the Uzbek Som (UZS). ATMs are widely available in cities." %}
+                    </p>
+                    <ul class="space-y-2.5 text-gray-700 dark:text-white">
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 dark:text-green-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Exchange rates vary; check current rates" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 dark:text-green-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Credit cards accepted in major establishments" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 dark:text-green-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Carry some cash for local transport and markets" %}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety & Security -->
+        <section class="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-blue-100 dark:border-gray-700 p-6 hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-200 dark:bg-blue-900/20 rounded-full -mr-16 -mt-16 opacity-20 group-hover:opacity-30 transition-opacity"></div>
+            <div class="relative flex items-start gap-4">
+                <div class="flex-shrink-0">
+                    <div class="flex items-center justify-center h-14 w-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-halved text-xl"></i>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                        {% trans "Safety & Security" %}
+                    </h2>
+                    <p class="text-gray-600 dark:text-white mb-4 text-sm leading-relaxed">
+                        {% trans "Uzbekistan is generally safe for travelers. Exercise normal precautions as in any travel destination." %}
+                    </p>
+                    <ul class="space-y-2.5 text-gray-700 dark:text-white">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 dark:text-blue-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Avoid displaying valuable items" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 dark:text-blue-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Use registered taxis or ride-sharing apps" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-600 dark:text-blue-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Keep copies of important documents" %}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health & Medical -->
+        <section class="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-red-100 dark:border-gray-700 p-6 hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-red-200 dark:bg-red-900/20 rounded-full -mr-16 -mt-16 opacity-20 group-hover:opacity-30 transition-opacity"></div>
+            <div class="relative flex items-start gap-4">
+                <div class="flex-shrink-0">
+                    <div class="flex items-center justify-center h-14 w-14 rounded-xl bg-gradient-to-br from-red-500 to-red-600 text-white shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-hospital text-xl"></i>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                        {% trans "Health & Medical" %}
+                    </h2>
+                    <p class="text-gray-600 dark:text-white mb-4 text-sm leading-relaxed">
+                        {% trans "Healthcare facilities vary by region. Carry travel insurance and necessary medications." %}
+                    </p>
+                    <ul class="space-y-2.5 text-gray-700 dark:text-white">
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-600 dark:text-red-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Get travel insurance before arriving" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-600 dark:text-red-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Check vaccination requirements" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-600 dark:text-red-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Bring prescription medications in original containers" %}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Culture & Etiquette -->
+        <section class="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-purple-100 dark:border-gray-700 p-6 hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-purple-200 dark:bg-purple-900/20 rounded-full -mr-16 -mt-16 opacity-20 group-hover:opacity-30 transition-opacity"></div>
+            <div class="relative flex items-start gap-4">
+                <div class="flex-shrink-0">
+                    <div class="flex items-center justify-center h-14 w-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-landmark text-xl"></i>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                        {% trans "Culture & Etiquette" %}
+                    </h2>
+                    <p class="text-gray-600 dark:text-white mb-4 text-sm leading-relaxed">
+                        {% trans "Uzbeks are known for their hospitality. Respect local customs and traditions." %}
+                    </p>
+                    <ul class="space-y-2.5 text-gray-700 dark:text-white">
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 dark:text-purple-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Remove shoes when entering homes" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 dark:text-purple-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Dress modestly, especially in religious sites" %}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-600 dark:text-purple-400 mt-0.5"><i class="fas fa-check-circle"></i></span>
+                            <span class="text-sm">{% trans "Accept tea when offered as a sign of hospitality" %}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Contacts -->
+        <section class="relative bg-gradient-to-r from-blue-500 via-green-500 to-blue-500 dark:from-blue-600 dark:via-green-600 dark:to-blue-600 rounded-2xl shadow-2xl border-2 border-white/20 dark:border-slate-700 p-8 col-span-1 md:col-span-2 overflow-hidden">
+            <div class="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
+            <div class="relative">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="h-12 w-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                        <i class="fas fa-phone-volume text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">
+                        {% trans "Emergency Contacts" %}
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white/20 backdrop-blur-md rounded-xl p-4 border border-white/30">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-triangle-exclamation text-white text-xl"></i>
+                            <p class="text-sm font-semibold text-white">{% trans "Emergency" %}</p>
+                        </div>
+                        <p class="text-2xl font-bold text-white">102 / 103 / 101</p>
+                        <p class="text-xs text-white/80 mt-1">{% trans "Police, Ambulance, Fire" %}</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-md rounded-xl p-4 border border-white/30">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-headset text-white text-xl"></i>
+                            <p class="text-sm font-semibold text-white">{% trans "Tourist Helpline" %}</p>
+                        </div>
+                        <p class="text-xl font-bold text-white">+998 71 120-07-77</p>
+                        <p class="text-xs text-white/80 mt-1">{% trans "24/7 Support" %}</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-md rounded-xl p-4 border border-white/30">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="fas fa-ambulance text-white text-xl"></i>
+                            <p class="text-sm font-semibold text-white">{% trans "Medical Emergency" %}</p>
+                        </div>
+                        <p class="text-xl font-bold text-white">103</p>
+                        <p class="text-xs text-white/80 mt-1">{% trans "Ambulance Service" %}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Additional Information Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        <div class="bg-gradient-to-br from-blue-100 via-emerald-100 to-white dark:from-blue-900 dark:via-emerald-900 dark:to-gray-900 rounded-xl p-6 border border-blue-100 dark:border-gray-700 shadow-md">
+            <div class="flex items-center gap-3 mb-3">
+                <i class="fas fa-clock text-blue-600 dark:text-blue-400 text-xl"></i>
+                <h3 class="font-bold text-gray-900 dark:text-white">{% trans "Time Zone" %}</h3>
+            </div>
+            <p class="text-gray-600 dark:text-white text-sm">UZT (UTC+5)</p>
+        </div>
+        <div class="bg-gradient-to-br from-green-100 via-emerald-100 to-white dark:from-green-900 dark:via-emerald-900 dark:to-gray-900 rounded-xl p-6 border border-green-100 dark:border-gray-700 shadow-md">
+            <div class="flex items-center gap-3 mb-3">
+                <i class="fas fa-language text-green-600 dark:text-green-400 text-xl"></i>
+                <h3 class="font-bold text-gray-900 dark:text-white">{% trans "Languages" %}</h3>
+            </div>
+            <p class="text-gray-600 dark:text-white text-sm">{% trans "Uzbek (official), Russian, English in tourist areas" %}</p>
+        </div>
+        <div class="bg-gradient-to-br from-purple-100 via-emerald-100 to-white dark:from-purple-900 dark:via-emerald-900 dark:to-gray-900 rounded-xl p-6 border border-purple-100 dark:border-gray-700 shadow-md">
+            <div class="flex items-center gap-3 mb-3">
+                <i class="fas fa-plug text-purple-600 dark:text-purple-400 text-xl"></i>
+                <h3 class="font-bold text-gray-900 dark:text-white">{% trans "Electricity" %}</h3>
+            </div>
+            <p class="text-gray-600 dark:text-white text-sm">220V, 50Hz (Type C, F plugs)</p>
+        </div>
+    </div>
+
+    <!-- Footer Note -->
+    <div class="mt-12 p-6 bg-white dark:bg-gray-800 rounded-xl border-2 border-blue-200 dark:border-gray-700 shadow-lg">
+        <div class="flex items-start gap-3">
+            <i class="fas fa-info-circle text-blue-600 dark:text-blue-400 text-xl mt-0.5"></i>
+            <div>
+                <p class="text-sm font-semibold text-gray-900 dark:text-white mb-2">{% trans "Important Disclaimer" %}</p>
+                <p class="text-sm text-gray-700 dark:text-white leading-relaxed">
+                    {% trans "This information is provided for general guidance. Always verify current regulations with official sources before traveling. UzmapAI is not responsible for any changes in laws or regulations." %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

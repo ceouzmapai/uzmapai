@@ -9,25 +9,9 @@ from places.forms import PlaceFilterForm
 class HomeView(TemplateView):
     template_name = "core/home.html"
 
-    FEATURED_SLUGS = [
-        "restaurants",
-        "historical-places",
-        "nature",
-        "parks",
-        "essential-services",
-    ]
-
     def get_featured_categories(self):
-        categories = (
-            Category.objects.filter(slug__in=self.FEATURED_SLUGS)
-            .order_by("name_uz")
-        )
-        by_slug = {c.slug: c for c in categories}
-        ordered = []
-        for slug in self.FEATURED_SLUGS:
-            if slug in by_slug:
-                ordered.append(by_slug[slug])
-        return ordered
+        """Get all categories, ordered by name."""
+        return Category.objects.order_by("name_uz")
 
     def get_queryset(self):
         qs = (
@@ -71,6 +55,20 @@ class HomeView(TemplateView):
                 "page_description": _(
                     "Find restaurants, history, routes and essential services across Uzbekistan."
                 ),
+            }
+        )
+        return context
+
+
+class InfoLawsView(TemplateView):
+    template_name = "core/info_laws.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(
+            {
+                "page_title": _("Information & Laws"),
+                "page_description": _("Important information and legal guidance for travelers in Uzbekistan"),
             }
         )
         return context

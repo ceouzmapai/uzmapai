@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block content %}
+<div class="flex">
+
+    <aside class="w-64 bg-gray-100 dark:bg-gray-800 h-screen p-4">
+        <nav>
+            <ul class="space-y-4">
+                <li><a href="#" class="block text-gray-700 dark:text-gray-200 hover:text-indigo-500">Home</a></li>
+                <li><a href="#" class="block text-gray-700 dark:text-gray-200 hover:text-indigo-500">Chatbot</a></li>
+                <li><a href="#" class="block text-gray-700 dark:text-gray-200 hover:text-indigo-500">Settings</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+
+    <main class="flex-1 p-6">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Chat with UzmapAI</h1>
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-6">
+            <div id="chatWindow" class="h-96 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded-lg p-4 mb-4 bg-gray-50 dark:bg-gray-800">
+
+            </div>
+            <form id="chatForm" class="flex items-center gap-4">
+                <input type="text" id="chatInput" class="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Type your message...">
+                <button type="submit" class="px-4 py-2 bg-indigo-500 text-white font-bold rounded-lg hover:bg-indigo-600 transition-all">
+                    Send
+                </button>
+            </form>
+        </div>
+    </main>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatWindow = document.getElementById('chatWindow');
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userMessage = chatInput.value.trim();
+            if (!userMessage) return;
+
+
+            const userBubble = document.createElement('div');
+            userBubble.className = 'mb-2 p-3 bg-indigo-100 dark:bg-indigo-800 text-gray-900 dark:text-white rounded-lg self-end';
+            userBubble.textContent = userMessage;
+            chatWindow.appendChild(userBubble);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+
+            chatInput.value = '';
+
+
+            try {
+                const response = await fetch('/api/chatbot/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: userMessage, history: [] }),
+                });
+
+                const data = await response.json();
+                const botMessage = document.createElement('div');
+                botMessage.className = 'mb-2 p-3 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg self-start';
+
+                if (data.response) {
+                    botMessage.textContent = data.response;
+                } else {
+                    botMessage.textContent = 'Sorry, I could not process your request.';
+                }
+
+                chatWindow.appendChild(botMessage);
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            } catch (error) {
+                console.error('Chatbot error:', error);
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'mb-2 p-3 bg-red-100 dark:bg-red-800 text-red-900 dark:text-white rounded-lg self-start';
+                errorMessage.textContent = 'An error occurred. Please try again later.';
+                chatWindow.appendChild(errorMessage);
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }
+        });
+    });
+</script>
+{% endblock %}

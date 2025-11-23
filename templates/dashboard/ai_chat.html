@@ -1,70 +1,414 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block content %}
-<div class="max-w-3xl mx-auto">
-  <!-- Coming Soon Section -->
-  <div class="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 rounded-3xl p-12 md:p-16 text-white text-center mb-8">
-    <div class="mb-6">
-      <svg class="w-20 h-20 mx-auto text-blue-200 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-      </svg>
+<style>
+  :root {
+    
+    --text-dark: #ffffff;
+  } 
+
+
+  /* Hide scrollbars but keep scrolling functionality */
+  #chatBox::-webkit-scrollbar {
+    display: none;
+  }
+  #chatBox {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  /* Mobile responsive adjustments */
+  @media (max-width: 640px) {
+    .chat-container {
+      max-height: calc(100vh - 80px);
+    }
+  }
+  
+
+  /* Night mode colors to match home page */
+
+  html[data-theme="dark"] .chat-container,
+  html[data-theme="dark"] .flex-1.overflow-y-auto.min-h-0,
+  html[data-theme="dark"] #chatBox {
+    background-color: #1e293b !important; /* dark slate */
+    color: #fff !important;
+  }
+
+  html[data-theme="dark"] .chat-container * {
+    color: #fff !important;
+  }
+
+  html[data-theme="dark"] .sticky.bottom-0 {
+    background-color: #1e293b !important;
+    border-top-color: #334155 !important;
+  }
+
+  html[data-theme="dark"] #chatInput {
+    background-color: #334155 !important;
+    color: #fff !important;
+    border-color: #475569 !important;
+  }
+
+  html[data-theme="dark"] #chatInput::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  html[data-theme="dark"] #chatInput:focus {
+    border-color: #10b981 !important;
+    outline: none;
+  }
+
+
+  /* Assistant message bubbles - dark background, white text */
+
+
+
+  html[data-theme="dark"] .bg-gray-50,
+  html[data-theme="dark"] .bg-gray-800,
+  html[data-theme="dark"] .assistant-message,
+  html[data-theme="dark"] .assistant-message *,
+  html[data-theme="dark"] .assistant-message table *,
+  html[data-theme="dark"] .assistant-message .card *,
+  html[data-theme="dark"] .assistant-message .card {
+    color: #fff !important;
+    background-color: #334155 !important;
+    border-color: #334155 !important;
+  }
+
+  html[data-theme="dark"] .text-gray-900,
+  html[data-theme="dark"] .text-gray-600,
+  html[data-theme="dark"] .text-gray-700,
+  html[data-theme="dark"] .text-gray-300,
+  html[data-theme="dark"] .text-gray-200,
+  html[data-theme="dark"] .text-gray-500,
+  html[data-theme="dark"] .text-gray-400 {
+    color: #fff !important;
+  }
+
+  /* Place cards - dark with light text */
+  html[data-theme="dark"] .bg-white,
+  html[data-theme="dark"] .bg-gray-50,
+  html[data-theme="dark"] .bg-gray-100,
+  html[data-theme="dark"] .bg-gray-200,
+  html[data-theme="dark"] .bg-gray-700,
+  html[data-theme="dark"] .bg-gray-800 {
+    background-color: #334155 !important;
+    color: #fff !important;
+  }
+
+  html[data-theme="dark"] .border-emerald-200,
+  html[data-theme="dark"] .border-emerald-300,
+  html[data-theme="dark"] .border-emerald-400,
+  html[data-theme="dark"] .border-emerald-500,
+  html[data-theme="dark"] .border-emerald-700 {
+    border-color: #10b981 !important;
+  }
+
+  html[data-theme="dark"] .border-gray-600,
+  html[data-theme="dark"] .border-gray-700 {
+    border-color: #475569 !important;
+  }
+
+  html[data-theme="dark"] .bg-emerald-100 {
+    background-color: #064e3b !important;
+    color: #34d399 !important;
+  }
+
+  html[data-theme="dark"] .text-emerald-700,
+  html[data-theme="dark"] .text-emerald-600,
+  html[data-theme="dark"] .text-emerald-500,
+  html[data-theme="dark"] .text-emerald-400,
+  html[data-theme="dark"] .text-emerald-300 {
+    color: #34d399 !important;
+  }
+
+</style>
+<div class="chat-container flex flex-col max-h-screen overflow-hidden bg-white dark:bg-gray-900" style="max-height: calc(90vh - 70px)">
+  
+  <div class="bg-gradient-to-r from-emerald-500 to-emerald-700 text-white p-2 sm:p-4 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between flex-shrink-0 gap-2 sm:gap-0">
+    <div class="flex items-center gap-2 sm:gap-4 flex-1">
+      <i class="fa-solid fa-robot text-lg sm:text-2xl"></i>
+      <div class="min-w-0">
+        <div class="text-lg sm:text-2xl font-bold leading-tight">{% trans "AI Chat" %}</div>
+        <div class="text-xs sm:text-sm opacity-90 line-clamp-1">{% trans "Ask about places & tips" %}</div>
+      </div>
     </div>
-    <h1 class="text-4xl md:text-5xl font-bold mb-4">{% trans "AI Chat Assistant" %}</h1>
-    <p class="text-blue-100 text-xl mb-8 max-w-2xl mx-auto">
-      {% trans "We're building an intelligent travel assistant to help you discover amazing places in Uzbekistan. Coming very soon!" %}
-    </p>
-    <div class="inline-block px-8 py-3 bg-white text-blue-700 font-semibold rounded-lg">
-      {% trans "🚀 Under Construction" %}
+    <div class="flex items-center gap-2 self-end sm:self-center">
+      <button id="newChatBtn" class="bg-white/10 hover:bg-white/20 text-white px-2 py-1 sm:px-3 sm:py-1 rounded-md text-xs sm:text-sm whitespace-nowrap">{% trans "New Chat" %}</button>
+      <a href="/" class="text-white hover:text-emerald-100 transition text-lg sm:text-2xl" aria-label="Close chat">
+        <i class="fa-solid fa-times"></i>
+      </a>
     </div>
   </div>
 
-  <!-- Feature Preview -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-lg p-8">
-      <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-        <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+  
+  <div class="flex-1 overflow-y-auto min-h-0 bg-white dark:bg-gray-900">
+    <div class="max-w-4xl mx-auto w-full h-full flex flex-col px-2 sm:px-4">
+      <div id="chatBox" class="flex-1 overflow-y-auto py-3 sm:py-6 bg-transparent" aria-live="polite">
+        
       </div>
-      <h3 class="text-xl font-bold text-gray-900 mb-2">{% trans "Smart Search" %}</h3>
-      <p class="text-gray-600">{% trans "Ask questions about places, services, and get instant recommendations." %}</p>
-    </div>
-
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-lg p-8">
-      <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-        <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
-      </div>
-      <h3 class="text-xl font-bold text-gray-900 mb-2">{% trans "Personalized Recommendations" %}</h3>
-      <p class="text-gray-600">{% trans "Get tailored suggestions based on your preferences and interests." %}</p>
-    </div>
-
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-lg p-8">
-      <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-        <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
-      </div>
-      <h3 class="text-xl font-bold text-gray-900 mb-2">{% trans "Local Insights" %}</h3>
-      <p class="text-gray-600">{% trans "Discover hidden gems and local favorites across Uzbekistan." %}</p>
-    </div>
-
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-lg p-8">
-      <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-        <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0L10 9.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
-      </div>
-      <h3 class="text-xl font-bold text-gray-900 mb-2">{% trans "Multi-Language Support" %}</h3>
-      <p class="text-gray-600">{% trans "Chat in Uzbek, Russian, or English for comfortable communication." %}</p>
     </div>
   </div>
 
-  <!-- Newsletter Signup -->
-  <div class="bg-white rounded-2xl border border-gray-100 shadow-lg p-8 text-center">
-    <h3 class="text-2xl font-bold text-gray-900 mb-3">{% trans "Be the First to Try It!" %}</h3>
-    <p class="text-gray-600 mb-6">{% trans "Check back soon or visit the Services page to explore manually." %}</p>
-    <a href="{% url 'places:categories' %}" class="inline-block px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all">
-      {% trans "Explore Services Now" %}
-    </a>
+  
+  <div class="sticky bottom-0 bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-2 sm:p-4 flex-shrink-0 z-20">
+    <form id="chatForm" class="flex gap-2 sm:gap-3 items-end max-w-4xl mx-auto px-0 sm:px-0">
+      <textarea id="chatInput" rows="1" class="flex-1 resize-none px-2 sm:px-4 py-2 sm:py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="{% trans 'Ask about places...' %}" autocomplete="off"></textarea>
+      <button type="submit" class="w-9 h-9 sm:w-12 sm:h-12 flex items-center justify-center rounded-lg bg-gradient-to-r from-emerald-500 to-emerald-700 text-white hover:from-emerald-600 hover:to-emerald-800 transition-all flex-shrink-0 text-sm sm:text-base" aria-label="Send">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+    <div id="chatWarning" class="mt-2 hidden text-red-600 font-semibold text-xs sm:text-sm px-2 sm:px-0"></div>
   </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const chatBox = document.getElementById('chatBox');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatWarning = document.getElementById('chatWarning');
+const newChatBtn = document.getElementById('newChatBtn');
+
+
+let chatHistory = JSON.parse(localStorage.getItem('ai_chat_history_v1') || '[]');
+let loading = false;
+
+
+function escapeHtml(text) {
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return String(text || '').replace(/[&<>"']/g, m => map[m]);
+}
+
+
+function fmtTime(d) {
+  const dt = new Date(d);
+  return dt.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+}
+
+
+function autosize(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, window.innerHeight * 0.4) + 'px';
+}
+
+function persistHistory() {
+  try { localStorage.setItem('ai_chat_history_v1', JSON.stringify(chatHistory)); } catch (e) {}
+}
+
+
+function renderChat() {
+  chatBox.innerHTML = '';
+  chatHistory.forEach(msg => {
+    if (msg.role === 'user') {
+      chatBox.innerHTML += `<div class="flex justify-end mb-2 sm:mb-4">
+        <div class="flex items-end gap-2 sm:gap-3 max-w-[90%] sm:max-w-[80%]" style="color: #fff;">
+          <div class="bg-emerald-500 dark:bg-emerald-600 text-white px-3 sm:px-5 py-2 sm:py-3 rounded-2xl shadow-md text-right break-words text-sm sm:text-base">
+            ${msg.content}
+          </div>
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-500 dark:bg-emerald-600 flex items-center justify-center text-white font-bold shadow-md flex-shrink-0">
+            <i class="fa-solid fa-user text-xs sm:text-sm"></i>
+          </div>
+        </div>
+      </div>`;
+    } else if (msg.role === 'assistant') {
+      const hasDbResults = msg.db_results && msg.db_results.data && msg.db_results.data.length > 0;
+      
+      if (hasDbResults) {
+
+        chatBox.innerHTML += `<div class="flex justify-start mb-4">
+          <div class="flex items-start gap-3 max-w-[85%] sm:max-w-[75%] w-full">
+            <div class="w-9 h-9 rounded-full bg-emerald-500 dark:bg-emerald-600 flex items-center justify-center text-white font-bold shadow-md flex-shrink-0">
+              <i class="fa-solid fa-robot text-sm"></i>
+            </div>
+            <div class="assistant-message bg-gray-50 dark:bg-gray-800 px-3 sm:px-5 py-3 sm:py-3 rounded-2xl shadow-md w-full" style="color: #fff;">
+              <div class="mb-4 text-sm sm:text-base leading-relaxed break-words">${msg.content}</div>
+              <div class="space-y-3">
+                ${msg.db_results.data.map(card => `
+                  <div class="assistant-message p-4 rounded-lg border border-emerald-200 dark:border-emerald-700 bg-white dark:bg-gray-700 shadow-sm hover:shadow-md transition" style="color: #fff;">
+                    <div class="font-bold text-base text-emerald-700 dark:text-emerald-400 mb-2">${escapeHtml(card.name)}</div>
+                    ${card.category_name ? `<div class="text-xs font-semibold mb-2">${escapeHtml(card.category_name)}</div>` : ''}
+                    ${card.description ? `<div class="text-sm mb-2 line-clamp-2">${escapeHtml(card.description)}</div>` : ''}
+                    ${card.address ? `<div class="text-sm mb-2 flex items-center gap-2"><i class="fa-solid fa-location-dot text-emerald-600 dark:text-emerald-400"></i> <span>${escapeHtml(card.address)}</span></div>` : ''}
+                    ${card.phone ? `<div class="text-sm mb-2 flex items-center gap-2"><i class="fa-solid fa-phone text-emerald-600 dark:text-emerald-400"></i> <span>${escapeHtml(card.phone)}</span></div>` : ''}
+                    ${card.work_hours ? `<div class="text-sm mb-3 flex items-center gap-2"><i class="fa-solid fa-clock text-emerald-600 dark:text-emerald-400"></i> <span>${escapeHtml(card.work_hours)}</span></div>` : ''}
+                    ${card.main_image ? `<img src="${card.main_image}" alt="${escapeHtml(card.name)}" class="rounded-lg mt-2 mb-2 w-full max-h-48 object-cover">` : ''}
+                    ${card.gallery && card.gallery.length ? `<div class="flex gap-2 mt-3 overflow-x-auto">${card.gallery.map((img, idx) => `<img src="${img}" alt="Gallery ${idx}" class="rounded w-16 h-16 object-cover flex-shrink-0">`).join('')}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+      } else if (msg.structured) {
+        chatBox.innerHTML += `<div class="flex justify-start mb-4">
+          <div class="flex items-start gap-3 max-w-[85%] sm:max-w-[75%] w-full">
+            <div class="w-9 h-9 rounded-full bg-emerald-500 dark:bg-emerald-600 flex items-center justify-center text-white font-bold shadow-md flex-shrink-0">
+              <i class="fa-solid fa-robot text-sm"></i>
+            </div>
+            <div class="assistant-message bg-gray-50 dark:bg-gray-800 px-3 sm:px-5 py-3 sm:py-3 rounded-2xl shadow-md w-full" style="color: #fff;">
+              <div class="font-bold mb-3 text-sm sm:text-base">${escapeHtml(msg.response)}</div>
+              <div class="space-y-3">
+                ${msg.structured.map(card => `
+                  <div class="assistant-message p-4 rounded-lg border border-emerald-200 dark:border-emerald-700 bg-white dark:bg-gray-700 shadow-sm">
+                    <div class="font-bold text-base text-emerald-700 dark:text-emerald-400 mb-2">${escapeHtml(card.name)}</div>
+                    ${card.description ? `<div class="text-sm mb-2 line-clamp-2">${escapeHtml(card.description)}</div>` : ''}
+                    ${card.address ? `<div class="text-sm mb-2 flex items-center gap-2"><i class="fa-solid fa-location-dot text-emerald-600 dark:text-emerald-400"></i> <span>${escapeHtml(card.address)}</span></div>` : ''}
+                    ${card.phone ? `<div class="text-sm mb-2 flex items-center gap-2"><i class="fa-solid fa-phone text-emerald-600 dark:text-emerald-400"></i> <span>${escapeHtml(card.phone)}</span></div>` : ''}
+                    ${card.main_image ? `<img src="${card.main_image}" alt="${escapeHtml(card.name)}" class="rounded-lg mt-2 mb-2 w-full max-h-48 object-cover">` : ''}
+                    ${card.gallery && card.gallery.length ? `<div class="flex gap-2 mt-3 overflow-x-auto">${card.gallery.map((img, idx) => `<img src="${img}" alt="Gallery ${idx}" class="rounded w-16 h-16 object-cover flex-shrink-0">`).join('')}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+      } else {
+
+        chatBox.innerHTML += `<div class="flex justify-start mb-2 sm:mb-4">
+          <div class="flex items-end gap-2 sm:gap-3 max-w-[90%] sm:max-w-[80%]">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-500 dark:bg-emerald-600 flex items-center justify-center text-white font-bold shadow-md flex-shrink-0">
+              <i class="fa-solid fa-robot text-xs sm:text-sm"></i>
+            </div>
+            <div class="assistant-message bg-gray-50 dark:bg-gray-800 px-3 sm:px-5 py-2 sm:py-3 rounded-2xl shadow-md leading-relaxed break-words text-sm sm:text-base" style="color: #fff;">
+              ${escapeHtml(msg.content)}
+            </div>
+          </div>
+        </div>`;
+      }
+    }
+  });
+  if (loading) {
+    chatBox.innerHTML += `<div class="flex justify-start mb-2 sm:mb-4">
+      <div class="flex items-end gap-2 sm:gap-3">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-500 dark:bg-emerald-600 flex items-center justify-center text-white font-bold shadow-md flex-shrink-0">
+          <i class="fa-solid fa-robot text-xs sm:text-sm"></i>
+        </div>
+        <div class="bg-gray-100 dark:bg-gray-700 px-3 sm:px-5 py-2 sm:py-3 rounded-2xl shadow-md animate-pulse" style="color: #fff;">
+          <span class="inline-block w-20 h-4 bg-gray-300 dark:bg-gray-600 rounded"></span>
+        </div>
+      </div>
+    </div>`;
+  }
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+chatForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const text = chatInput.value.trim();
+  if (!text) return;
+  chatHistory.push({role: 'user', content: text});
+  persistHistory();
+  renderChat();
+  chatInput.value = '';
+  chatInput.disabled = true;
+  chatWarning.classList.add('hidden');
+  loading = true;
+  renderChat();
+  try {
+
+    const browserLang = document.documentElement.lang || navigator.language.substring(0, 2) || 'en';
+    
+    const res = await fetch('/api/chatbot/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        message: text,
+        history: chatHistory.filter(m => m.role === 'user' || m.role === 'assistant'),
+        browser_lang: browserLang
+      })
+    });
+    const data = await res.json();
+    loading = false;
+    if (data.error) {
+      chatWarning.textContent = data.error;
+      chatWarning.classList.remove('hidden');
+      chatInput.disabled = false;
+      renderChat();
+      return;
+    }
+
+    if (data.source === 'llm') {
+      const assistantMsg = {
+        role: 'assistant',
+        content: data.response,
+        source: 'llm',
+        db_results: data.db_results
+      };
+      chatHistory.push(assistantMsg);
+    } else if (data.source === 'db') {
+      const assistantMsg = {
+        role: 'assistant',
+        content: data.response,
+        source: 'db',
+        structured: data.db_results?.data || []
+      };
+      chatHistory.push(assistantMsg);
+    } else if (data.source === 'llm_unavailable') {
+      chatWarning.textContent = data.response;
+      chatWarning.classList.remove('hidden');
+    } else {
+      chatHistory.push({role: 'assistant', content: data.response || '[No response]', source: 'other'});
+    }
+    persistHistory();
+    renderChat();
+  } catch (err) {
+    loading = false;
+    chatWarning.textContent = 'Error contacting chatbot API.';
+    chatWarning.classList.remove('hidden');
+    renderChat();
+  }
+  chatInput.disabled = false;
+});
+
+
+if (newChatBtn) {
+  newChatBtn.addEventListener('click', function() {
+    if (!confirm('Start a new chat? This will clear the current conversation.')) return;
+    chatHistory = [];
+    persistHistory();
+    renderChat();
+    chatInput.focus();
+  });
+}
+
+chatInput.addEventListener('input', function() { autosize(chatInput); });
+window.addEventListener('resize', () => autosize(chatInput));
+
+
+chatInput.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    if (typeof chatForm.requestSubmit === 'function') {
+      chatForm.requestSubmit();
+    } else {
+      chatForm.dispatchEvent(new Event('submit', {cancelable: true}));
+    }
+  }
+});
+
+
+if (chatHistory && chatHistory.length) {
+  renderChat();
+
+  setTimeout(() => autosize(chatInput), 50);
+}
+
+
+window.addEventListener('load', () => {
+  try {
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+  } catch (e) {}
+  if (chatInput) chatInput.focus();
+});
+</script>
 {% endblock %}

@@ -28,25 +28,422 @@
     <!-- Bootstrap CSS for carousel -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/styles.min.css' %}">
+    <!-- Font Awesome - Latest Version -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Ensure Font Awesome icons are visible */
+        .fa, .fas, .far, .fal, .fab {
+            display: inline-block;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            line-height: 1;
+        }
+    </style>
     <style>
         [x-cloak] { display: none !important; }
     </style>
     <style>
         [x-cloak] { display: none !important; }
+        /* Color palette - More saturated colors */
+        :root {
+            --color-primary: #10b981; /* emerald-500 - more saturated */
+            --color-primary-dark: #059669; /* emerald-600 */
+            --color-primary-light: #34d399; /* emerald-400 */
+            --color-blue: #2563eb; /* blue-600 - more saturated */
+            --color-blue-light: #3b82f6; /* blue-500 */
+            --color-dark: #006543;
+            --color-dark-light: #008c55;
+            --bg-light: #ffffff;
+            --bg-lighter: #f9fafb;
+            --text-dark: #111827;
+            --text-light: #4b5563;
+            --border-color: #d1d5db;
+        }
+        
+        /* Day mode (light) - default - High contrast */
+        html[data-theme="light"] {
+            color-scheme: light;
+        }
+        
+        html[data-theme="light"] body {
+            background-color: #ffffff; /* pure white for better contrast */
+            color: #111827; /* very dark gray for readability */
+        }
+
+        html[data-theme="light"] .bg-gray-50 {
+            background-color: #f9fafb; /* slightly off-white */
+        }
+
+        html[data-theme="light"] .text-gray-600 {
+            color: #111827 !important; /* black for better visibility */
+        }
+
+        html[data-theme="light"] .text-gray-500 {
+            color: #1f2937 !important; /* very dark gray - almost black */
+        }
+
+        html[data-theme="light"] .text-gray-700 {
+            color: #111827 !important; /* black for better contrast */
+        }
+
+        html[data-theme="light"] .text-gray-800 {
+            color: #111827 !important; /* black */
+        }
+
+        html[data-theme="light"] .text-gray-900 {
+            color: #000000 !important; /* pure black */
+        }
+        
+        /* Night mode (dark) - improved contrast */
+        html[data-theme="dark"] {
+            color-scheme: dark;
+        }
+
+        /* Explicit dark/light body colors to avoid visual glitches before Tailwind processing */
+        html[data-theme="dark"] body {
+            background-color: #0a0e1a; /* darker background for better contrast */
+            color: #f1f5f9; /* very light text for readability */
+        }
+
+        html[data-theme="dark"] .bg-gray-50 {
+            background-color: #0f172a; /* slate-900 - page surface */
+        }
+
+        html[data-theme="dark"] .bg-gray-100 {
+            background-color: #334155; /* slate-700 */
+        }
+
+        html[data-theme="dark"] .border-gray-200,
+        html[data-theme="dark"] .border-gray-300 {
+            border-color: #475569; /* slate-600 - more visible borders */
+        }
+
+        /* Light mode: Force black text on white/light backgrounds */
+        html[data-theme="light"] .bg-white,
+        html[data-theme="light"] .bg-gray-50,
+        html[data-theme="light"] .bg-emerald-50,
+        html[data-theme="light"] .bg-green-50 {
+            color: #111827 !important; /* black text on white background */
+        }
+
+        html[data-theme="light"] .bg-white *,
+        html[data-theme="light"] .bg-gray-50 *,
+        html[data-theme="light"] .bg-emerald-50 *,
+        html[data-theme="light"] .bg-green-50 * {
+            color: #111827 !important; /* black text on white background */
+        }
+
+        /* Exception: Keep white text on colored backgrounds (buttons, badges) */
+        html[data-theme="light"] .bg-emerald-500 .text-white,
+        html[data-theme="light"] .bg-emerald-600 .text-white,
+        html[data-theme="light"] .bg-emerald-700 .text-white,
+        html[data-theme="light"] .bg-blue-500 .text-white,
+        html[data-theme="light"] .bg-blue-600 .text-white,
+        html[data-theme="light"] .bg-gradient-to-r .text-white,
+        html[data-theme="light"] .bg-gradient-to-br .text-white {
+            color: #ffffff !important; /* keep white text on colored backgrounds */
+        }
+
+        /* Dark mode: ensure gray text utility classes map to light text colors */
+        html[data-theme="dark"] .text-gray-700,
+        html[data-theme="dark"] .dark\:text-gray-300,
+        html[data-theme="dark"] .text-gray-600,
+        html[data-theme="dark"] .text-gray-500,
+        html[data-theme="dark"] .text-gray-400,
+        html[data-theme="dark"] .text-gray-300,
+        html[data-theme="dark"] .text-gray-200 {
+            color: #f8fafc !important; /* near-white for readable contrast */
+        }
+
+        html[data-theme="dark"] .text-gray-900 {
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] .text-gray-800 {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] .text-gray-100 {
+            color: #ffffff !important; /* pure white */
+        }
+
+        /* Ensure default text elements are visible in dark mode (only if no specific color class) */
+        html[data-theme="dark"] p:not([class*="text-"]),
+        html[data-theme="dark"] span:not([class*="text-"]),
+        html[data-theme="dark"] div:not([class*="text-"]),
+        html[data-theme="dark"] label:not([class*="text-"]) {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] .dark\:bg-gray-800 {
+            background-color: #1e293b; /* slate-800 */
+        }
+
+        html[data-theme="dark"] .dark\:bg-slate-800 {
+            background-color: #1e293b; /* slate-800 */
+        }
+        
+        /* Night-mode: make most main-page text white while keeping place cards readable */
+        html[data-theme="dark"] main,
+        html[data-theme="dark"] main * {
+            color: #ffffff;
+        }
+        
+        /* Inside main, elements that are explicit light cards (bg-white) should keep dark text for contrast */
+        html[data-theme="dark"] main .bg-white,
+        html[data-theme="dark"] main .bg-white * {
+            color: #111827 !important; /* gray-900 */
+        }
+        
+        /* Ensure info/laws page forces white text in night mode */
+        html[data-theme="dark"] .info-page,
+        html[data-theme="dark"] .info-page * {
+            color: #ffffff !important;
+        }
+
+            /* Improve translucent surfaces and overlays in dark mode to avoid pitch-black areas */
+            /* Map Tailwind translucent white utilities to subtle light overlays on dark backgrounds */
+            html[data-theme="dark"] .bg-white\/95,
+            html[data-theme="dark"] .bg-white\/90,
+            html[data-theme="dark"] .bg-white\/80,
+            html[data-theme="dark"] .bg-white\/50,
+            html[data-theme="dark"] .bg-white\/30,
+            html[data-theme="dark"] .bg-white\/20,
+            html[data-theme="dark"] .bg-white\/10 {
+                background-color: rgba(255,255,255,0.03) !important;
+                color: inherit !important;
+                border-color: rgba(255,255,255,0.06) !important;
+            }
+
+            /* Make modal/backdrop overlays use deep-slate translucency instead of solid black */
+            html[data-theme="dark"] .bg-black,
+            html[data-theme="dark"] .bg-black\/50,
+            html[data-theme="dark"] .bg-black\/40,
+            html[data-theme="dark"] .dark\:bg-black\/70 {
+                background-color: rgba(15,23,42,0.65) !important; /* slate-900 with opacity */
+            }
+
+            /* Backdrop blur elements should be subtle in dark mode */
+            html[data-theme="dark"] .backdrop-blur-sm,
+            html[data-theme="dark"] .backdrop-blur-md {
+                backdrop-filter: blur(6px) !important;
+                -webkit-backdrop-filter: blur(6px) !important;
+                background-color: rgba(255,255,255,0.02) !important;
+            }
+
+            /* Ensure small white circular badges on dark backgrounds don't become invisible */
+            html[data-theme="dark"] .bg-white\/20 .text-white,
+            html[data-theme="dark"] .bg-white\/20 i,
+            html[data-theme="dark"] .bg-white\/10 .text-white,
+            html[data-theme="dark"] .bg-white\/10 i {
+                color: #ffffff !important;
+            }
+
+        html[data-theme="dark"] .dark\:bg-slate-900 {
+            background-color: #0f172a; /* slate-900 */
+        }
+
+        /* Sidebar: respect dark mode and use night background with light text */
+        html[data-theme="dark"] aside {
+            background-color: #0f172a !important; /* slate-900 */
+            color: #f8fafc !important; /* near-white */
+            border-color: #1f2937 !important; /* slate-800 */
+        }
+
+        html[data-theme="dark"] aside,
+        html[data-theme="dark"] aside * {
+            --tw-bg-opacity: 1 !important;
+            color: inherit !important;
+        }
+
+        /* Ensure components inside sidebar use appropriate dark variants */
+        html[data-theme="dark"] aside .dark\:bg-gray-800,
+        html[data-theme="dark"] aside .dark\:bg-slate-800,
+        html[data-theme="dark"] aside .dark\:bg-gray-700,
+        html[data-theme="dark"] aside .dark\:from-slate-800,
+        html[data-theme="dark"] aside .dark\:to-slate-900,
+        html[data-theme="dark"] aside .dark\:to-slate-800 {
+            background-color: transparent !important;
+        }
+
+        html[data-theme="dark"] aside .dark\:text-white,
+        html[data-theme="dark"] aside .dark\:text-gray-300,
+        html[data-theme="dark"] aside .dark\:text-gray-200 {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] aside .dark\:border-gray-700,
+        html[data-theme="dark"] aside .dark\:border-slate-700 {
+            border-color: #1f2937 !important;
+        }
+
+        html[data-theme="dark"] aside .dark\:hover\:bg-gray-700,
+        html[data-theme="dark"] aside .dark\:hover\:bg-slate-700 {
+            background-color: rgba(255,255,255,0.02) !important;
+        }
+
+        /* Sidebar category names should be light in night mode */
+        html[data-theme="dark"] aside #categoriesMenu a {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] aside #categoriesMenu a * {
+            color: #f8fafc !important;
+        }
+
+        /* Theme toggle icon in sidebar should remain visible */
+        html[data-theme="dark"] aside #menuThemeBtn i {
+            color: #fbbf24 !important; /* amber tint for visibility */
+        }
+
+        html[data-theme="dark"] aside #menuThemeBtn .dark\:hidden {
+            color: #fbbf24 !important;
+        }
+
+        html[data-theme="dark"] aside #menuThemeBtn .hidden.dark\:inline-block {
+            color: #60a5fa !important;
+        }
+
+        /* Language selector text white in night mode */
+        html[data-theme="dark"] aside select#languageSelect,
+        html[data-theme="dark"] aside select#languageSelect option {
+            color: #ffffff !important;
+            background-color: #1e293b !important;
+        }
+
+        html[data-theme="dark"] aside label[for="languageSelect"] {
+            color: #000000 !important;
+        }
+
+        /* Filter text white in night mode */
+        html[data-theme="dark"] main #headerFilter label {
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] main #headerFilter select,
+        html[data-theme="dark"] main #headerFilter select option {
+            color: #ffffff !important;
+            background-color: #1e293b !important;
+        }
+
+        /* Enhanced emerald colors for better saturation */
+        html[data-theme="light"] .text-emerald-600 {
+            color: #059669 !important; /* more saturated emerald */
+        }
+
+        html[data-theme="light"] .text-emerald-700 {
+            color: #047857 !important; /* darker emerald */
+        }
+
+        html[data-theme="dark"] .text-emerald-400 {
+            color: #10b981 !important; /* more saturated emerald for dark mode */
+        }
+
+        html[data-theme="dark"] .text-emerald-300 {
+            color: #34d399 !important; /* bright emerald for dark mode */
+        }
+
+        html[data-theme="dark"] .text-emerald-500 {
+            color: #10b981 !important; /* saturated emerald */
+        }
+
+        html[data-theme="dark"] .text-emerald-600 {
+            color: #059669 !important; /* darker saturated emerald */
+        }
+
+        /* Fix select and input text visibility in dark mode */
+        html[data-theme="dark"] select,
+        html[data-theme="dark"] select.form-control,
+        html[data-theme="dark"] select.form-select {
+            color: #f1f5f9 !important; /* very light text */
+            background-color: #1e293b !important; /* dark background */
+            border-color: #475569 !important;
+        }
+
+        html[data-theme="dark"] select option,
+        html[data-theme="dark"] option {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+
+        html[data-theme="dark"] select:focus,
+        html[data-theme="dark"] select.form-control:focus,
+        html[data-theme="dark"] select.form-select:focus {
+            color: #f1f5f9 !important;
+            background-color: #1e293b !important;
+            border-color: #10b981 !important;
+        }
+
+        html[data-theme="dark"] input[type="text"],
+        html[data-theme="dark"] input[type="email"],
+        html[data-theme="dark"] input[type="password"],
+        html[data-theme="dark"] input.form-control {
+            color: #f1f5f9 !important;
+            background-color: #1e293b !important;
+        }
+
+        /* More saturated colors for dark mode backgrounds */
+        html[data-theme="dark"] .bg-emerald-500 {
+            background-color: #10b981 !important; /* more saturated */
+        }
+
+        html[data-theme="dark"] .bg-emerald-600 {
+            background-color: #059669 !important; /* more saturated */
+        }
+
+        html[data-theme="dark"] .from-emerald-500 {
+            --tw-gradient-from: #10b981 !important;
+        }
+
+        html[data-theme="dark"] .to-emerald-600 {
+            --tw-gradient-to: #059669 !important;
+        }
+
+        /* Icon colors - ensure visibility */
+        html[data-theme="light"] i.fa,
+        html[data-theme="light"] i.fas,
+        html[data-theme="light"] i.far,
+        html[data-theme="light"] i.fab {
+            color: inherit;
+            display: inline-block;
+        }
+
+        html[data-theme="dark"] i.fa,
+        html[data-theme="dark"] i.fas,
+        html[data-theme="dark"] i.far,
+        html[data-theme="dark"] i.fab {
+            color: inherit;
+            display: inline-block;
+        }
+
+        /* Ensure Font Awesome fonts load */
     </style>
     {% block extra_head %}{% endblock %}
 </head>
 <body class="h-full bg-gray-50 font-sans antialiased overflow-x-hidden">
-    <!-- Mobile Hamburger Button -->
-    <button 
-        id="mobileMenuToggle"
-        class="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-md hover:bg-gray-50 transition-colors"
-        aria-label="Toggle menu"
-    >
-        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-    </button>
+    <!-- Theme initialization moved to bottom of body for smoother handling -->
+    
+
+    <!-- Mobile Top Bar: Hamburger + Logo + Theme Toggle -->
+    <div class="lg:hidden fixed top-0 left-0 w-full z-50 flex items-center px-3 py-2 bg-gradient-to-r from-blue-100 via-emerald-100 to-blue-200 dark:bg-gradient-to-r dark:from-blue-900 dark:via-emerald-900 dark:to-blue-800 shadow-md">
+        <button 
+            id="mobileMenuToggle"
+            class="p-2 bg-gray-100 rounded-lg shadow-md hover:bg-gray-200 transition-colors dark:bg-gray-800 dark:hover:bg-gray-700 flex-shrink-0"
+            aria-label="Toggle menu"
+        >
+            <i class="fas fa-bars w-6 h-6 text-gray-700 dark:text-white"></i>
+        </button>
+        <div class="flex items-center flex-1 min-w-0 justify-center">
+            <a href="{% url 'core:home' %}">
+                <img src="{% static 'images/log.png' %}" alt="UzmapAI" class="w-14 h-14 object-cover transition-transform hover:scale-105" style="aspect-ratio: 1/1;">
+            </a>
+        </div>
+        <button id="mobileThemeToggle" class="p-2.5 bg-gradient-to-r from-emerald-400 to-blue-400 dark:bg-emerald-600 border-none rounded-lg shadow-lg hover:from-emerald-500 hover:to-blue-500 dark:hover:bg-emerald-700 transition-colors flex-shrink-0 flex items-center justify-center" title="Toggle theme" aria-label="Toggle theme">
+            <i class="fas fa-sun text-yellow-400 dark:hidden"></i>
+            <i class="fas fa-moon text-blue-200 dark:text-yellow-300 hidden dark:inline-block"></i>
+        </button>
+    </div>
 
     <!-- Mobile Overlay -->
     <div 
@@ -58,29 +455,37 @@
         <!-- Sidebar (Desktop) / Drawer (Mobile) -->
         <aside 
             id="sidebar"
-            class="fixed lg:sticky top-0 left-0 h-screen w-72 bg-white border-r border-gray-200 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col overflow-hidden"
+            class="fixed lg:sticky top-0 left-0 h-screen w-72 bg-white border-r border-gray-200 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col overflow-hidden dark:bg-gray-800 dark:border-gray-700 rounded-r-2xl mt-16 lg:mt-0"
         >
-            <!-- Logo -->
-            <div class="flex-shrink-0 p-6 border-b border-gray-200">
+            <!-- Logo (only desktop) -->
+            <div class="flex-shrink-0 p-6 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-blue-200 via-emerald-100 to-green-200 dark:from-blue-900 dark:via-emerald-900 dark:to-green-900 hidden lg:block">
                 <div class="flex items-center gap-3">
-                    <img src="{% static 'images/logo.webp' %}" alt="UzmapAI" class="w-10 h-10 rounded-lg" loading="eager">
-                    <span class="text-xl font-semibold text-gray-900">UzmapAI</span>
+                    <div class="relative">
+                        <a href="{% url 'core:home' %}">
+                            <img src="{% static 'images/log.png' %}" alt="UzmapAI" class="w-16 h-16 object-cover" loading="eager" style="width: 100%; height: 100%;">
+                        </a>
+                    </div>
+                    <!-- Desktop theme toggle button -->
+                    <button id="menuThemeBtn" class="ml-auto hidden lg:inline-flex items-center justify-center p-2 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:bg-gray-50 dark:hover:bg-slate-600 transition-colors" title="Toggle theme" aria-label="Toggle theme">
+                        <i class="fas fa-sun text-amber-500 dark:hidden"></i>
+                        <i class="fas fa-moon text-blue-400 hidden dark:inline-block"></i>
+                    </button>
                 </div>
             </div>
 
-            <!-- Language Switcher -->
-            <div class="flex-shrink-0 p-4 border-b border-gray-200">
-                <form action="{% url 'set_language' %}" method="post" class="space-y-2">
-                    {% csrf_token %}
-                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                    <label for="languageSelect" class="block text-xs font-medium text-gray-700 mb-1">
+            <!-- Language Switcher & Telegram -->
+            <div class="flex-shrink-0 p-4 border-b border-gray-200 dark:border-slate-700 space-y-3">
+                <form id="languageForm" class="space-y-2" onsubmit="return false;">
+                    <label for="languageSelect" class="block text-xs font-bold text-gray-700 dark:text-white mb-1 flex items-center gap-1">
+                        <i class="fas fa-language text-emerald-600 dark:text-emerald-400"></i>
                         {% trans "Language" %}
                     </label>
                     <select 
                         id="languageSelect" 
                         name="language" 
-                        class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        onchange="this.form.submit()"
+                        class="w-full px-3 py-2 text-sm border-2 border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400 focus:border-emerald-500 dark:focus:border-emerald-400 text-gray-900 dark:text-white font-medium"
+                        onchange="handleLanguageChange(this.value)"
+                        style="color: inherit;"
                     >
                         {% for code, name in available_languages %}
                             <option value="{{ code }}" {% if code == current_language %}selected{% endif %}>
@@ -89,55 +494,75 @@
                         {% endfor %}
                     </select>
                 </form>
+                <!-- Telegram Link -->
+                <div>
+                    <a 
+                        href="https://t.me/uzmap_ai" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="flex items-center justify-center gap-2 w-full px-3 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 dark:from-blue-600 dark:to-blue-700 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 dark:hover:from-blue-700 dark:hover:to-blue-800 transition-all text-sm font-bold shadow-lg hover:shadow-xl transform hover:scale-105"
+                    >
+                        <i class="fab fa-telegram-plane text-lg"></i>
+                        @uzmap_ai
+                    </a>
+                </div>
             </div>
 
             <!-- Navigation Links -->
-            <nav class="flex-1 p-4 space-y-1 overflow-y-auto overflow-x-hidden">
+            <div class="divv">
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto overflow-x-hidden fixw">
                 <a 
                     href="{% url 'core:home' %}" 
-                    class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors {% if request.resolver_match.url_name == 'home' %}bg-gray-100 text-blue-600{% endif %}"
+                    class="flex items-center gap-3 px-3 py-2.5 text-sm font-bold text-gray-800 dark:text-white rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors {% if request.resolver_match.url_name == 'home' %}bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 border-l-4 border-emerald-600 dark:border-emerald-400{% endif %}"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
-                    </svg>
+                    <i class="fas fa-house w-5 h-5 {% if request.resolver_match.url_name == 'home' %}text-emerald-600 dark:text-emerald-400{% else %}text-gray-600 dark:text-gray-400{% endif %}"></i>
                     {% trans "Home" %}
                 </a>
-                <a 
-                    href="{% url 'routes:index' %}" 
-                    class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors {% if 'routes' in request.path %}bg-gray-100 text-blue-600{% endif %}"
+                <a
+                    href="#"
+                    id="categoriesToggle"
+                    class="flex items-center gap-3 px-3 py-2.5 text-sm font-bold text-gray-800 dark:text-gray-200 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors cursor-pointer"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
-                    </svg>
-                    {% trans "Routes" %}
-                </a>
-                <a 
-                    href="{% url 'places:categories' %}" 
-                    class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors {% if 'places' in request.path %}bg-gray-100 text-blue-600{% endif %}"
-                >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                    </svg>
-                    {% trans "Services" %}
+                    <i class="fas fa-th-large w-5 h-5 text-gray-600 dark:text-white"></i>
+                    {% trans "Categories" %}
+                    <i class="fas fa-chevron-down ml-auto text-xs text-gray-500 dark:text-white transition-transform duration-300" id="categoriesChevron"></i>
                 </a>
                 <a
-                    href="{% url 'dashboard:ai-chat' %}"
-                    class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors {% if 'ai-chat' in request.path %}bg-gray-100 text-blue-600{% endif %}"
+                    href="{% url 'routes:index' %}"
+                    class="flex items-center gap-3 px-3 py-2.5 text-sm font-bold text-gray-800 dark:text-white rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors {% if 'routes' in request.path %}bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 border-l-4 border-emerald-600 dark:border-emerald-400{% endif %}"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                    </svg>
+                    <i class="fas fa-route w-5 h-5 text-gray-600 dark:text-white"></i>
+                    {% trans "Routes" %}
+                </a>
+                <div id="categoriesMenu" class="hidden pl-4 space-y-1 mt-1">
+                    <!-- Categories will be populated here with animation -->
+                </div>
+                <a
+                    href="{% url 'dashboard:ai-chat' %}"
+                    class="flex items-center gap-3 px-3 py-2.5 text-sm font-bold text-gray-800 dark:text-white rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors {% if 'ai-chat' in request.path %}bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 border-l-4 border-emerald-600 dark:border-emerald-400{% endif %}"
+                >
+                    <i class="fas fa-robot w-5 h-5 {% if 'ai-chat' in request.path %}text-emerald-600 dark:text-emerald-400{% else %}text-gray-600 dark:text-white{% endif %}"></i>
                     {% trans "AI Chat" %}
-                    <span class="ml-auto inline-block px-2 py-0.5 text-xs font-semibold bg-blue-100 text-blue-700 rounded-full">{% trans "Soon" %}</span>
+                    <span class="ml-auto inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 text-yellow-900 rounded-full shadow-sm">
+                        <i class="fas fa-clock text-xs"></i>
+                        {% trans "Soon" %}
+                    </span>
+                </a>
+                <a
+                    href="{% url 'core:info-laws' %}"
+                    class="flex items-center gap-3 px-3 py-2.5 text-sm font-bold text-gray-800 dark:text-white rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors {% if 'info-laws' in request.path %}bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 border-l-4 border-emerald-600 dark:border-emerald-400{% endif %}"
+                >
+                    <i class="fas fa-info-circle w-5 h-5 {% if 'info-laws' in request.path %}text-emerald-600 dark:text-emerald-400{% else %}text-gray-600 dark:text-white{% endif %}"></i>
+                    {% trans "Info & Laws" %}
                 </a>
             </nav>
-
+        </div>
             <!-- Sidebar filters moved to homepage header -->
         </aside>
 
         <!-- Main Content -->
         <main class="flex-1 overflow-y-auto h-screen">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-20 lg:mt-0">
                 {% block content %}{% endblock %}
             </div>
         </main>
@@ -146,24 +571,22 @@
     <!-- Place Detail Modal -->
     <div 
         id="placeModal"
-        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-x-hidden"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-x-hidden dark:bg-black/70"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modalTitle"
     >
         <div 
-            class="relative w-full max-w-4xl max-h-[90vh] bg-white rounded-2xl shadow-2xl overflow-hidden lg:max-h-[85vh]"
+            class="relative w-full max-w-4xl max-h-[90vh] bg-white rounded-2xl shadow-2xl overflow-hidden lg:max-h-[85vh] dark:bg-gray-800"
             id="modalContent"
         >
             <!-- Close Button -->
             <button 
                 id="closeModal"
-                class="absolute top-4 right-4 z-10 p-2 bg-white/90 rounded-full shadow-lg hover:bg-white transition-colors"
+                class="absolute top-4 right-4 z-10 p-2 bg-white/90 rounded-full shadow-lg hover:bg-white transition-colors dark:bg-gray-700/90 dark:hover:bg-gray-700"
                 aria-label="Close modal"
             >
-                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
+                <i class="fas fa-times w-6 h-6 text-gray-700 dark:text-white"></i>
             </button>
 
             <!-- Modal Content (loaded dynamically) -->
@@ -175,6 +598,134 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{% static 'js/app.min.js' %}"></script>
+    <script>
+        // Theme toggle functionality
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const menuThemeBtn = document.getElementById('menuThemeBtn');
+        const html = document.documentElement;
+
+        function setTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            // keep Tailwind `dark:` utilities working by toggling the `dark` class
+            if (theme === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
+        }
+
+        function toggleTheme() {
+            const current = html.getAttribute('data-theme');
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        // Wire buttons
+        if (mobileThemeToggle) {
+            mobileThemeToggle.addEventListener('click', toggleTheme);
+        }
+        if (menuThemeBtn) {
+            menuThemeBtn.addEventListener('click', toggleTheme);
+        }
+
+        // Initialize on load
+        (function initTheme() {
+            const stored = localStorage.getItem('theme');
+            // Default to light mode when user hasn't chosen a theme
+            const theme = stored || 'light';
+            html.setAttribute('data-theme', theme);
+            if (theme === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
+        })();
+
+        // Follow system changes if user hasn't explicitly chosen theme
+        if (window.matchMedia) {
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                if (!localStorage.getItem('theme')) {
+                    const newTheme = e.matches ? 'dark' : 'light';
+                    html.setAttribute('data-theme', newTheme);
+                    if (newTheme === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
+                }
+            });
+        }
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoriesToggle = document.getElementById('categoriesToggle');
+            const categoriesMenu = document.getElementById('categoriesMenu');
+            
+            if (categoriesToggle && categoriesMenu) {
+                const categories = [
+                    {% for cat in sidebar_categories %}
+                    {
+                        name: "{{ cat.name|escapejs }}",
+                        slug: "{{ cat.slug|escapejs }}",
+                        icon: {% if cat.icon %}"{{ cat.icon|escapejs }}"{% else %}""{% endif %}
+                    }{% if not forloop.last %},{% endif %}
+                    {% endfor %}
+                ];
+                
+                const chevron = document.getElementById('categoriesChevron');
+                categoriesToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const isHidden = categoriesMenu.classList.toggle('hidden');
+                    if (chevron) {
+                        chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+                    }
+                    
+                    // Populate categories if menu is empty
+                    if (!categoriesMenu.classList.contains('hidden') && categoriesMenu.children.length === 0) {
+                        categories.forEach((cat, idx) => {
+                            const link = document.createElement('a');
+                            link.href = '{% url "places:category" "SLUG_PLACEHOLDER" %}'.replace('SLUG_PLACEHOLDER', cat.slug);
+                            link.className = 'flex items-center gap-2 px-3 py-2 text-sm font-semibold text-gray-800 dark:text-white rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors border-l-2 border-transparent hover:border-emerald-500 dark:hover:border-emerald-400';
+                            link.style.opacity = '0';
+                            link.style.transform = 'translateX(-10px)';
+                            
+                            if (cat.icon && cat.icon.trim()) {
+                                const icon = document.createElement('i');
+                                // Ensure icon class is properly formatted
+                                let iconClass = cat.icon.trim();
+                                if (!iconClass.startsWith('fa')) {
+                                    iconClass = 'fas fa-' + iconClass;
+                                } else if (!iconClass.includes(' ')) {
+                                    // If it's just 'fa-iconname', add 'fas' prefix
+                                    iconClass = 'fas ' + iconClass;
+                                }
+                                icon.className = iconClass + ' w-4 h-4';
+                                link.appendChild(icon);
+                            }
+                            
+                            const text = document.createElement('span');
+                            text.textContent = cat.name;
+                            link.appendChild(text);
+                            
+                            categoriesMenu.appendChild(link);
+                            
+                            // Animate in
+                            setTimeout(() => {
+                                link.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                                link.style.opacity = '1';
+                                link.style.transform = 'translateX(0)';
+                            }, idx * 50);
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        // Language selector: redirect to URL with language prefix so remote viewers don't rely on cookies
+        function handleLanguageChange(lang) {
+            try {
+                const codes = ['uz','ru','en'];
+                const path = window.location.pathname || '/';
+                const segments = path.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+                if (segments.length && codes.includes(segments[0])) {
+                    segments.shift();
+                }
+                const newPath = '/' + lang + (segments.length ? ('/' + segments.join('/')) : '/');
+                window.location.href = newPath;
+            } catch (e) {
+                console.error('Language change failed', e);
+            }
+        }
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

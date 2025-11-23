@@ -2,37 +2,21 @@
 {% load static i18n %}
 
 {% block content %}
-<!-- Hero Section with Gradient Background -->
-<div class="mb-12 bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 rounded-3xl p-8 md:p-12 lg:p-16 text-white overflow-hidden relative">
-    <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22white%22 stroke-width=%221%22/></svg>'); background-size: 50px 50px;"></div>
-    <div class="relative z-10">
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
-            {% trans "Discover Uzbekistan" %}
-        </h1>
-        <p class="text-lg md:text-xl text-blue-100 max-w-2xl mb-8 leading-relaxed">
-            {% trans "Explore amazing places, local services, and travel routes across Uzbekistan. Your perfect trip starts here." %}
-        </p>
-        <div class="flex gap-4 flex-wrap">
-            <a href="#services" class="px-6 py-3 bg-white text-blue-700 font-semibold rounded-lg hover:bg-blue-50 transition-all shadow-lg transform hover:scale-105">
-                {% trans "Explore Services" %}
-            </a>
-            <a href="{% url 'routes:index' %}" class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-400 transition-all border border-blue-400 transform hover:scale-105">
-                {% trans "View Routes" %}
-            </a>
-        </div>
-    </div>
-</div>
-
 <!-- Header Filter Section -->
 <div class="mb-12">
-    <div class="flex items-center gap-2 mb-4">
-        <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-.293.707L13 8v5a1 1 0 01-.293.707l-2 2A1 1 0 0110 16h-4a1 1 0 01-.707-.293l-2-2A1 1 0 014 13V8L3.293 5.707A1 1 0 013 5V3z" clip-rule="evenodd"/></svg>
-        <h2 class="text-2xl font-bold text-gray-900">{% trans "Filter Services" %}</h2>
+    <div class="flex items-center gap-3 mb-4">
+        <div class="p-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg shadow-md">
+            <i class="fas fa-filter text-white text-lg"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{% trans "Filter Services" %}</h2>
     </div>
-    <form method="get" action="{% url 'places:categories' %}" id="headerFilter" data-district-url="{% url 'places:districts' %}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end bg-white p-6 md:p-8 rounded-2xl border border-gray-100 shadow-md">
+    <form method="get" action="{% url 'places:categories' %}" id="headerFilter" data-district-url="{% url 'places:districts' %}" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-2 items-end bg-gradient-to-r from-emerald-100 to-green-100 dark:from-slate-800 dark:to-slate-800 p-4 md:p-5 rounded-xl border-2 border-emerald-400 dark:border-emerald-500 shadow-lg">
         <div>
-            <label for="headerRegion" class="block text-sm font-semibold text-gray-700 mb-2">{% trans "Region" %}</label>
-            <select id="headerRegion" name="region" class="w-full px-4 py-3 text-sm border-2 border-gray-200 rounded-lg bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none transition-all">
+            <label for="headerRegion" class="block text-xs font-semibold text-gray-700 dark:text-white mb-1 flex items-center gap-1">
+                <i class="fas fa-map-marked-alt text-emerald-600 dark:text-emerald-400"></i>
+                {% trans "Region" %}
+            </label>
+            <select id="headerRegion" name="region" class="w-full px-3 py-2 text-xs border-2 border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 focus:border-emerald-500 dark:focus:border-emerald-400 focus:ring-2 focus:ring-emerald-300 dark:focus:ring-emerald-500 focus:outline-none transition-all text-gray-900 dark:text-white font-medium" style="color: inherit;">
                 <option value="">{% trans "All regions" %}</option>
                 {% for region in sidebar_regions %}
                     <option value="{{ region.id }}" {% if selected_region == region.id|stringformat:"s" %}selected{% endif %}>{{ region.name }}</option>
@@ -40,8 +24,11 @@
             </select>
         </div>
         <div>
-            <label for="headerDistrict" class="block text-sm font-semibold text-gray-700 mb-2">{% trans "District" %}</label>
-            <select id="headerDistrict" name="district" class="w-full px-4 py-3 text-sm border-2 border-gray-200 rounded-lg bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none transition-all">
+            <label for="headerDistrict" class="block text-xs font-semibold text-gray-700 dark:text-white mb-1 flex items-center gap-1">
+                <i class="fas fa-location-dot text-emerald-600 dark:text-emerald-400"></i>
+                {% trans "District" %}
+            </label>
+            <select id="headerDistrict" name="district" class="w-full px-3 py-2 text-xs border-2 border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 focus:border-emerald-500 dark:focus:border-emerald-400 focus:ring-2 focus:ring-emerald-300 dark:focus:ring-emerald-500 focus:outline-none transition-all text-gray-900 dark:text-white font-medium" style="color: inherit;">
                 <option value="">{% trans "All districts" %}</option>
                 {% for district in sidebar_districts %}
                     <option value="{{ district.id }}" {% if selected_district == district.id|stringformat:"s" %}selected{% endif %}>{{ district.name }}</option>
@@ -49,7 +36,8 @@
             </select>
         </div>
         <div>
-            <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-md hover:shadow-lg transform hover:scale-105">
+            <button type="submit" class="w-full px-4 py-2.5 bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600 dark:from-emerald-600 dark:via-emerald-700 dark:to-emerald-800 text-white font-bold text-sm rounded-lg hover:from-emerald-500 hover:via-emerald-600 hover:to-emerald-700 dark:hover:from-emerald-700 dark:hover:via-emerald-800 dark:hover:to-emerald-900 transition-all shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center justify-center gap-2">
+                <i class="fas fa-check-circle"></i>
                 {% trans "Apply Filters" %}
             </button>
         </div>
@@ -58,22 +46,35 @@
 
 <!-- Featured Categories Section -->
 <div class="mb-16">
-    <div class="mb-8">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{% trans "Browse by Category" %}</h2>
-        <p class="text-gray-600 text-lg">{% trans "Find services by type and interests" %}</p>
+    <div class="mb-8 flex items-center gap-3">
+        <div class="p-3 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl shadow-lg">
+            <i class="fas fa-th-large text-white text-2xl"></i>
+        </div>
+        <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-1">{% trans "Browse by Category" %}</h2>
+            <p class="text-gray-700 dark:text-white text-lg flex items-center gap-2 font-semibold">
+                <i class="fas fa-compass text-emerald-600 dark:text-emerald-400"></i>
+                {% trans "Find services by type and interests" %}
+            </p>
+        </div>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         {% for category in featured_categories %}
-            <a href="{% url 'places:category' category.slug %}" class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-md hover:shadow-lg transition-all transform hover:scale-105 hover:-translate-y-1 text-white p-6 min-h-[180px] flex flex-col justify-between no-underline">
-                <div class="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22white%22 stroke-width=%221%22/></svg>'); background-size: 50px 50px;"></div>
+            <a href="{% url 'places:category' category.slug %}" class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-700 dark:from-emerald-600 dark:via-emerald-700 dark:to-emerald-800 shadow-lg hover:shadow-2xl transition-all transform hover:scale-105 hover:-translate-y-1 text-white p-6 min-h-[180px] flex flex-col justify-between no-underline border-2 border-emerald-400 dark:border-emerald-500">
+                <div class="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22%2314f59c%22 stroke-width=%221%22/></svg>'); background-size: 50px 50px;"></div>
                 <div class="relative z-10">
-                    <h3 class="text-lg font-bold mb-2">{{ category.name }}</h3>
-                    <p class="text-sm text-blue-100">{{ category.places_count }} {% trans "places" %}</p>
+                    <div class="text-4xl mb-2 text-white">
+                        {% if category.icon %}
+                            <i class="{{ category.icon }} fa-2x text-white"></i>
+                        {% else %}
+                            {% if 'hotel' in category.slug or 'accommodation' in category.slug %}🏨{% elif 'restaurant' in category.slug or 'food' in category.slug %}🍽️{% elif 'museum' in category.slug %}🏛️{% elif 'mosque' in category.slug or 'mausoleum' in category.slug %}🕌{% elif 'park' in category.slug or 'bazaar' in category.slug %}🏪{% elif 'palace' in category.slug %}👑{% elif 'mountain' in category.slug or 'nature' in category.slug %}⛰️{% elif 'water' in category.slug or 'lake' in category.slug %}💧{% elif 'tour' in category.slug or 'travel' in category.slug %}🗺️{% else %}📍{% endif %}
+                        {% endif %}
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">{{ category.name }}</h3>
+                    <p class="text-sm text-white/90">{{ category.places_count }} {% trans "places" %}</p>
                 </div>
                 <div class="relative z-10 text-right">
-                    <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
+                    <i class="fas fa-arrow-right w-6 h-6 group-hover:translate-x-1 transition-transform"></i>
                 </div>
             </a>
         {% endfor %}
@@ -82,13 +83,21 @@
 
 <!-- Explore Services (featured) -->
 <div class="mb-16" id="services">
-    <div class="mb-8">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">{% trans "Explore Services" %}</h2>
-        <p class="text-gray-600 text-lg">{% trans "Discover the best places and services in Uzbekistan" %}</p>
+    <div class="mb-8 flex items-center gap-3">
+        <div class="p-3 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-lg">
+            <i class="fas fa-map-marked-alt text-white text-2xl"></i>
+        </div>
+        <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-1">{% trans "Explore Services" %}</h2>
+            <p class="text-gray-700 dark:text-white text-lg flex items-center gap-2 font-semibold">
+                <i class="fas fa-star text-yellow-500"></i>
+                {% trans "Discover the best places and services in Uzbekistan" %}
+            </p>
+        </div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for place in recommended_places %}
-            <a href="{% url 'places:detail' place.pk %}" class="group block bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden no-underline transform hover:scale-105 hover:-translate-y-1">
+            <a href="{% url 'places:detail' place.pk %}" class="group block bg-white dark:bg-slate-800 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-slate-700 overflow-hidden no-underline transform hover:scale-105 hover:-translate-y-1 text-gray-900 dark:text-white">
                 <div class="relative h-56 overflow-hidden bg-gray-200">
                     <div id="homeCarousel-{{ place.pk }}" class="carousel slide h-full" data-bs-ride="carousel" data-bs-interval="4000" data-bs-touch="true" data-bs-pause="false">
                         <div class="carousel-inner h-full">
@@ -120,42 +129,38 @@
                     </div>
                     <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="absolute top-3 right-3 z-10">
-                        <button 
+                            <button 
                             onclick="event.stopPropagation(); toggleFavorite({{ place.pk }});"
                             data-place-id="{{ place.pk }}"
                             class="favorite-btn p-2.5 bg-white/95 rounded-full shadow-lg hover:bg-white transition-all backdrop-blur-sm transform hover:scale-110"
                             aria-label="Add to favorites"
                         >
-                            <svg 
-                                class="w-5 h-5 {% if place.pk|stringformat:"s" in favorites %}fill-red-500 text-red-500{% else %}fill-none text-gray-800{% endif %}" 
-                                stroke="currentColor" 
-                                viewBox="0 0 24 24"
-                            >
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" 
-                                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                            </svg>
+                            {% if place.pk|stringformat:"s" in favorites %}
+                                <i class="fas fa-heart w-5 h-5 text-red-500"></i>
+                            {% else %}
+                                <i class="far fa-heart w-5 h-5 text-gray-800 dark:text-white"></i>
+                            {% endif %}
                         </button>
                     </div>
                 </div>
                 <div class="p-6">
-                    <div class="inline-block px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full mb-2">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-full mb-2 border border-emerald-300 dark:border-emerald-600">
+                        <i class="fas fa-tag text-emerald-600 dark:text-emerald-400"></i>
                         {{ place.category.get_name }}
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">
                         {{ place.get_name }}
                     </h3>
-                    <p class="text-sm text-gray-500 mb-3 flex items-center gap-1">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                    <p class="text-sm text-gray-700 dark:text-white mb-3 flex items-center gap-2 font-semibold">
+                        <i class="fas fa-location-dot text-emerald-600 dark:text-emerald-400"></i>
                         {{ place.region.name }}
                     </p>
-                    <p class="text-sm text-gray-600 line-clamp-2 mb-4">
+                    <p class="text-sm text-gray-600 dark:text-white line-clamp-2 mb-4 font-medium">
                         {{ place.get_address }}
                     </p>
-                    <div class="flex items-center gap-2 text-sm text-blue-600 font-semibold group-hover:text-blue-700">
+                    <div class="flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400 font-bold group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
                         {% trans "View details" %}
-                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
+                        <i class="fas fa-chevron-right transform group-hover:translate-x-1 transition-transform"></i>
                     </div>
                 </div>
             </a>
@@ -168,14 +173,22 @@
     <div class="mb-16">
         <div class="flex items-center justify-between mb-8">
             <div>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-1">{% trans "Featured Places" %}</h2>
-                <p class="text-gray-600">{% trans "Hand-picked favorites from our community" %}</p>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="p-2 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg shadow-md">
+                        <i class="fas fa-heart text-white"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">{% trans "Featured Places" %}</h2>
+                </div>
+                <p class="text-gray-700 dark:text-white flex items-center gap-2 font-semibold">
+                    <i class="fas fa-users text-purple-500"></i>
+                    {% trans "Hand-picked favorites from our community" %}
+                </p>
             </div>
             <div class="flex items-center gap-4">
-                <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">{{ results_count }} {% trans "places" %}</span>
+                <span class="text-sm font-semibold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">{{ results_count }} {% trans "places" %}</span>
                 <a 
                     href="{% url 'places:categories' %}" 
-                    class="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
+                    class="text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors"
                 >
                     {% trans "View all" %} →
                 </a>
@@ -183,7 +196,7 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {% for place in recommended_places %}
-                <a href="{% url 'places:detail' place.pk %}" class="group block bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden no-underline transform hover:scale-105 hover:-translate-y-1">
+                <a href="{% url 'places:detail' place.pk %}" class="group block bg-white dark:bg-slate-800 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-slate-700 overflow-hidden no-underline transform hover:scale-105 hover:-translate-y-1 text-gray-900 dark:text-white">
                     <div class="relative h-56 overflow-hidden bg-gray-200">
                         <div id="recCarousel-{{ place.pk }}" class="carousel slide h-full" data-bs-ride="carousel" data-bs-interval="4000" data-bs-touch="true" data-bs-pause="false">
                             <div class="carousel-inner h-full">
@@ -221,36 +234,32 @@
                                 class="favorite-btn p-2.5 bg-white/95 rounded-full shadow-lg hover:bg-white transition-all backdrop-blur-sm transform hover:scale-110"
                                 aria-label="Add to favorites"
                             >
-                                <svg 
-                                    class="w-5 h-5 {% if place.pk|stringformat:"s" in favorites %}fill-red-500 text-red-500{% else %}fill-none text-gray-800{% endif %}" 
-                                    stroke="currentColor" 
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" 
-                                          d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                                </svg>
+                                {% if place.pk|stringformat:"s" in favorites %}
+                                    <i class="fas fa-heart w-5 h-5 text-red-500"></i>
+                                {% else %}
+                                    <i class="far fa-heart w-5 h-5 text-gray-800"></i>
+                                {% endif %}
                             </button>
                         </div>
                     </div>
                     <div class="p-6">
-                        <div class="inline-block px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full mb-2">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-full mb-2 border border-emerald-300 dark:border-emerald-600">
+                            <i class="fas fa-tag text-emerald-600 dark:text-emerald-400"></i>
                             {{ place.category.get_name }}
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">
                             {{ place.get_name }}
                         </h3>
-                        <p class="text-sm text-gray-500 mb-3 flex items-center gap-1">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                        <p class="text-sm text-gray-900 dark:text-white mb-3 flex items-center gap-2 font-semibold">
+                            <i class="fas fa-location-dot text-emerald-600 dark:text-emerald-400"></i>
                             {{ place.region.name }}
                         </p>
-                        <p class="text-sm text-gray-600 line-clamp-2 mb-4">
+                        <p class="text-sm text-gray-900 dark:text-white line-clamp-2 mb-4 font-medium">
                             {{ place.get_address }}
                         </p>
-                        <div class="flex items-center gap-2 text-sm text-blue-600 font-semibold group-hover:text-blue-700">
+                        <div class="flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400 font-bold group-hover:text-emerald-700 dark:group-hover:text-emerald-300">
                             {% trans "View details" %}
-                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
+                            <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
                         </div>
                     </div>
                 </a>
@@ -258,15 +267,12 @@
         </div>
     </div>
 {% else %}
-    <div class="text-center py-16 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-100">
-        <svg class="w-16 h-16 text-blue-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
-        </svg>
-        <p class="text-gray-600 text-lg font-medium">{% trans "No places available yet." %}</p>
-        <p class="text-gray-500 text-sm mt-2">{% trans "Please add data from the admin panel." %}</p>
+    <div class="text-center py-16 bg-gradient-to-r from-emerald-50 to-green-50 rounded-2xl border border-emerald-100">
+        <i class="fas fa-route w-16 h-16 text-emerald-300 dark:text-emerald-400 mx-auto mb-4"></i>
+        <p class="text-gray-900 dark:text-white text-lg font-bold">{% trans "No places available yet." %}</p>
+        <p class="text-gray-800 dark:text-white text-sm mt-2 font-medium">{% trans "Please add data from the admin panel." %}</p>
     </div>
 {% endif %}
-{% endblock %}
 
 {% block extra_js %}
 <script>
@@ -302,4 +308,5 @@
         });
     });
 </script>
+{% endblock %}
 {% endblock %}

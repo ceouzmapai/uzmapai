@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-n-zwsy=!*9tn(3=krgijby8d&&f+c8%13v1c((do1c)qg#+(@s
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -52,6 +52,9 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
+    'core.middleware.NgrokCsrfMiddleware',  # Add ngrok support dynamically BEFORE CsrfViewMiddleware
+    # Debug middleware: logs Origin/Host/Cookies and Set-Cookie for troubleshooting (DEBUG only)
+    'core.middleware.DebugHeaderLoggingMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -116,12 +119,12 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
 
-LANGUAGE_CODE = 'uz'
+LANGUAGE_CODE = 'en'
 
 LANGUAGES = [
-    ('uz', _('Uzbek')),
-    ('ru', _('Russian')),
     ('en', _('English')),
+    ('ru', _('Russian')),
+    ('uz', _('Uzbek')),
 ]
 
 LOCALE_PATHS = [BASE_DIR / 'locale']
@@ -150,9 +153,50 @@ CACHES = {
     }
 }
 
-LANGUAGE_COOKIE_NAME = 'tourist_uz_lang'
+LANGUAGE_COOKIE_NAME = 'django_language'
+LANGUAGE_COOKIE_AGE = 31536000  # 1 year
+LANGUAGE_COOKIE_PATH = '/'
+LANGUAGE_COOKIE_SECURE = False  # Set to True in production
+LANGUAGE_COOKIE_HTTPONLY = False
 
-CSRF_TRUSTED_ORIGINS = os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if os.getenv('CSRF_TRUSTED_ORIGINS') else []
+# CSRF trusted origins for ngrok and local development
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:8000',
+    'http://127.0.0.1:8000',
+    'https://localhost:8000',
+    'https://127.0.0.1:8000',
+    'https://burton-aurorean-overmournfully.ngrok-free.dev',  # Your current ngrok URL
+]
+
+# Add additional ngrok URLs from environment variable if needed
+ngrok_origins = os.getenv('CSRF_TRUSTED_ORIGINS', '')
+if ngrok_origins:
+    CSRF_TRUSTED_ORIGINS.extend([o.strip() for o in ngrok_origins.split(',') if o.strip()])
+
+# Development: Disable CSRF check for ngrok in DEBUG mode (use with caution)
+# Alternatively, for development with ngrok, you can set:
+# CSRF_TRUSTED_ORIGINS = ['https://*.ngrok-free.dev'] (but this requires custom middleware)
+# For now, whitelist the specific URL above.
+
+# If running behind ngrok, browsers may block cookies due to SameSite/Secure policies.
+# Detect ngrok usage from trusted origins and relax cookie settings to allow language/session
+# cookies to be set from the ngrok host. This is safe for local development only.
+USE_NGROK = any('ngrok' in origin for origin in CSRF_TRUSTED_ORIGINS if origin)
+if USE_NGROK:
+    # Allow cross-site cookies over HTTPS (ngrok provides HTTPS)
+    SESSION_COOKIE_SAMESITE = 'None'
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SAMESITE = 'None'
+    CSRF_COOKIE_SECURE = True
+    LANGUAGE_COOKIE_SAMESITE = 'None'
+    LANGUAGE_COOKIE_SECURE = True
+else:
+    # Default development-safe settings
+    SESSION_COOKIE_SAMESITE = 'Lax'
+    SESSION_COOKIE_SECURE = False
+    CSRF_COOKIE_SAMESITE = 'Lax'
+    CSRF_COOKIE_SECURE = False
+    # LANGUAGE_COOKIE_SAMESITE and LANGUAGE_COOKIE_SECURE already set above (defaults)
 
 UNFOLD = {
     "SITE_TITLE": "Tourist Uz Admin",
